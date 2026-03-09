@@ -1,0 +1,285 @@
+<section id="home-faq" class="hfaq">
+  <div class="hfaq__container">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="hfaq__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="hfaq__list">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'hfaq_item' -%}
+          <div class="hfaq__item" {{ block.shopify_attributes }}>
+            <button class="hfaq__question" type="button">
+              <span>{{ block.settings.question }}</span>
+              <span class="hfaq__icon">+</span>
+            </button>
+            <div class="hfaq__answer">
+              <div class="hfaq__answer-content">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ============================================================
+     HOME FAQ (hfaq__) — no tabs, unique classnames
+     ============================================================ */
+
+  .hfaq {
+    padding: 60px 30px;
+    background-color: #fff;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hfaq__container {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+
+  .hfaq__heading {
+    font-size: 32px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #000;
+    line-height: 1.2;
+  }
+
+  /* ── FAQ List ─────────────────────────────────────────── */
+  .hfaq__list {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 24px;
+  }
+
+  .hfaq__item {
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .hfaq__question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #000;
+  }
+
+  .hfaq__question span:first-child {
+    flex: 1;
+    padding-right: 20px;
+  }
+
+  .hfaq__icon {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .hfaq__item.hfaq__item--active .hfaq__icon {
+    transform: rotate(45deg);
+  }
+
+  .hfaq__answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .hfaq__item.hfaq__item--active .hfaq__answer {
+    max-height: 500px;
+  }
+
+  .hfaq__answer-content {
+    padding: 0 0 24px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #666;
+  }
+
+  .hfaq__answer-content p {
+    margin-bottom: 12px;
+  }
+
+  .hfaq__answer-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hfaq__answer-content ul,
+  .hfaq__answer-content ol {
+    margin-left: 20px;
+    margin-bottom: 12px;
+  }
+
+  .hfaq__answer-content li {
+    margin-bottom: 8px;
+  }
+
+  /* ── Support Banner ───────────────────────────────────── */
+  .hfaq__support {
+    margin-top: 60px;
+    padding: 16px 48px;
+    background: #f0f4f8;
+    border: 1px solid #e7f3ff;
+    border-radius: 6px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hfaq__support-icon {
+    flex-shrink: 0;
+  }
+
+  .hfaq__support-text {
+    flex: 1;
+  }
+
+  .hfaq__support-text p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #000;
+  }
+
+  .hfaq__support-text a {
+    color: #000;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .hfaq__support-text a:hover {
+    color: #1e3a5f;
+  }
+
+  /* ── Responsive ───────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .hfaq {
+      padding: 40px 20px;
+    }
+
+    .hfaq__heading {
+      font-size: 28px;
+      margin-bottom: 32px;
+    }
+
+    .hfaq__question {
+      font-size: 16px;
+      padding: 20px 0;
+    }
+
+    .hfaq__icon {
+      font-size: 24px;
+    }
+
+    .hfaq__support {
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hfaq__heading {
+      font-size: 26px;
+    }
+
+    .hfaq__support-text p {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var faqItems = document.querySelectorAll('#home-faq .hfaq__item');
+    var faqQuestions = document.querySelectorAll('#home-faq .hfaq__question');
+
+    // Accordion toggle
+    faqQuestions.forEach(function (question) {
+      question.addEventListener('click', function () {
+        var item = this.closest('.hfaq__item');
+        var isActive = item.classList.contains('hfaq__item--active');
+
+        // Close all others
+        faqItems.forEach(function (el) {
+          el.classList.remove('hfaq__item--active');
+        });
+
+        // Toggle clicked
+        if (!isActive) {
+          item.classList.add('hfaq__item--active');
+        }
+      });
+    });
+
+    // Close when clicking outside
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#home-faq .hfaq__item')) {
+        faqItems.forEach(function (el) {
+          el.classList.remove('hfaq__item--active');
+        });
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Home FAQ",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hfaq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home FAQ",
+      "blocks": [
+        {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "How does Spotminders Tracking Card work?",
+            "answer": "<p>The Spotminders Tracking Card utilizes the Apple Find My Network to seamlessly track your wallet and other essential items. Simply integrate it with your iOS device using the Find My app, and you can easily locate your belongings whenever needed.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

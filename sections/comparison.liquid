@@ -1,0 +1,508 @@
+<section id="comparison" class="comparison-section">
+  <div class="comparison-container">
+    <h2 class="inter-medium comparison-title">{{ section.settings.title }}</h2>
+
+    <div class="comparison-wrapper">
+      <div class="comparison-table" id="comparisonTable">
+        <!-- Feature Labels Column -->
+        <div class="feature-column">
+          {% for block in section.blocks %}
+            <div class="feature-row" {{ block.shopify_attributes }}>
+              {% if block.settings.icon_image %}
+                <img
+                  src="{{ block.settings.icon_image | image_url: width: 60 }}"
+                  alt="{{ block.settings.feature_label }}"
+                  width="{{ block.settings.icon_image.width }}"
+                  height="{{ block.settings.icon_image.height }}"
+                  class="feature-icon"
+                >
+              {% endif %}
+              <span class="feature-label">{{ block.settings.feature_label }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Spotminders Column -->
+        <div class="brand-column spotminders-column">
+          <div class="column-header">{{ section.settings.brand_name }}</div>
+          {% for block in section.blocks %}
+            <div class="feature-row">
+              <div class="feature-content">
+                {% if block.settings.spotminders_icon %}
+                  <img
+                    src="{{ block.settings.spotminders_icon | image_url: width: 48 }}"
+                    alt="Check"
+                    width="{{ block.settings.spotminders_icon.width }}"
+                    height="{{ block.settings.spotminders_icon.height }}"
+                    class="status-icon"
+                  >
+                {% endif %}
+                <span class="feature-text">{{ block.settings.spotminders_text }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <!-- Others Column -->
+        <div class="brand-column others-column">
+          <div class="column-header">{{ section.settings.others_name }}</div>
+          {% for block in section.blocks %}
+            <div class="feature-row">
+              <div class="feature-content">
+                {% if block.settings.others_icon %}
+                  <img
+                    src="{{ block.settings.others_icon | image_url: width: 48 }}"
+                    alt="Cross"
+                    width="{{ block.settings.others_icon.width }}"
+                    height="{{ block.settings.others_icon.height }}"
+                    class="status-icon"
+                  >
+                {% endif %}
+                <span class="feature-text">{{ block.settings.others_text }}</span>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const table = document.getElementById('comparisonTable');
+    const wrapper = table.parentElement;
+
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    // Mouse events
+    table.addEventListener('mousedown', (e) => {
+      if (window.innerWidth > 1024) return; // Only on mobile/tablet
+      isDown = true;
+      table.classList.add('active');
+      startX = e.pageX - table.offsetLeft;
+      scrollLeft = table.scrollLeft;
+      e.preventDefault();
+    });
+
+    table.addEventListener('mouseleave', () => {
+      isDown = false;
+      table.classList.remove('active');
+    });
+
+    table.addEventListener('mouseup', () => {
+      isDown = false;
+      table.classList.remove('active');
+    });
+
+    table.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - table.offsetLeft;
+      const walk = (x - startX) * 2;
+      table.scrollLeft = scrollLeft - walk;
+    });
+
+    // Touch events
+    let touchStartX = 0;
+    let touchScrollLeft = 0;
+
+    table.addEventListener(
+      'touchstart',
+      (e) => {
+        if (window.innerWidth > 1024) return;
+        touchStartX = e.touches[0].pageX - table.offsetLeft;
+        touchScrollLeft = table.scrollLeft;
+      },
+      { passive: true }
+    );
+
+    table.addEventListener(
+      'touchmove',
+      (e) => {
+        if (window.innerWidth > 1024) return;
+        const x = e.touches[0].pageX - table.offsetLeft;
+        const walk = (x - touchStartX) * 2;
+        table.scrollLeft = touchScrollLeft - walk;
+      },
+      { passive: true }
+    );
+  });
+</script>
+
+<style>
+  .comparison-section {
+    width: 100%;
+    padding: 80px 20px;
+    background-color: #e8eaed;
+  }
+
+  .comparison-container {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .comparison-title {
+    font-size: 32px;
+    font-weight: inherit;
+    color: #000000;
+    text-align: center;
+    margin: 0 0 60px 0;
+    line-height: 1.2;
+  }
+
+  .comparison-wrapper {
+    position: relative;
+  }
+
+  .comparison-table {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .feature-column {
+    background: #ffffff;
+    border-right: 1px solid #e5e5e5;
+    margin-top: 100px;
+    z-index: 2;
+  }
+
+  .brand-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spotminders-column {
+    background-color: #154577;
+  }
+
+  .spotminders-column > .feature-row:nth-of-type(even) {
+    background-color: #154e89;
+  }
+
+  .others-column {
+    background: #ffefef;
+  }
+
+  .others-column .feature-row:nth-of-type(even) {
+    background-color: #fff5f5;
+  }
+
+  .column-header {
+    padding: 30px 40px;
+    font-size: 24px;
+    font-weight: inherit;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .spotminders-column .column-header {
+    color: #ffffff;
+  }
+
+  .others-column .column-header {
+    color: #000000;
+  }
+
+  .feature-column .column-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .feature-row {
+    display: flex;
+    align-items: center;
+    padding: 18px;
+    border-bottom: 1px solid #e5e5e5;
+    min-height: 100px;
+  }
+
+  .feature-column > .feature-row {
+    gap: 20px;
+  }
+
+  .spotminders-column .feature-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .others-column .feature-row {
+    border-bottom: 1px solid #f5d5d0;
+  }
+
+  .feature-row:last-child {
+    border-bottom: none;
+  }
+
+  .feature-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .feature-label {
+    font-size: 1rem;
+    font-weight: inherit;
+    color: #000000;
+    line-height: 1.2;
+  }
+
+  .feature-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .status-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .feature-text {
+    font-size: 16px;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .spotminders-column .feature-text {
+    color: #ffffff;
+  }
+
+  .others-column .feature-text {
+    color: #000000;
+  }
+
+  /* Tablet & Mobile Styles */
+  @media screen and (max-width: 1024px) {
+    .comparison-wrapper {
+      overflow: hidden;
+    }
+
+    .comparison-table {
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      cursor: grab;
+      user-select: none;
+      grid-template-columns: 350px 350px 350px;
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE and Edge */
+    }
+
+    .comparison-table::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+
+    .comparison-table.active {
+      cursor: grabbing;
+    }
+
+    .column-header {
+      padding: 25px 30px;
+      font-size: 20px;
+    }
+
+    .feature-row {
+      padding: 25px 30px;
+    }
+
+    .feature-column > .feature-row {
+      max-width: none;
+    }
+
+    .feature-label {
+      font-size: 1rem;
+    }
+
+    .feature-text {
+      font-size: 15px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .comparison-section {
+      padding: 60px 15px;
+    }
+
+    .comparison-title {
+      font-size: 28px;
+      margin-bottom: 40px;
+    }
+
+    .comparison-table {
+      grid-template-columns: 300px 300px 300px;
+    }
+
+    .column-header {
+      padding: 20px 25px;
+      font-size: 18px;
+      min-height: 80px;
+    }
+
+    .feature-row {
+      padding: 20px 25px;
+      min-height: 90px;
+    }
+
+    .feature-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .feature-label {
+      font-size: 1rem;
+    }
+
+    .status-icon {
+      width: 24px;
+      height: 24px;
+    }
+
+    .feature-text {
+      font-size: 14px;
+    }
+
+    .feature-column {
+      margin-top: 80px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .comparison-title {
+      font-size: 26px;
+    }
+
+    .comparison-table {
+      grid-template-columns: 280px 280px 280px;
+    }
+
+    .column-header {
+      padding: 18px 20px;
+      font-size: 16px;
+    }
+
+    .feature-row {
+      padding: 18px 20px;
+    }
+
+    .feature-label {
+      font-size: 14px;
+    }
+
+    .feature-text {
+      font-size: 13px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Comparison Table",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Spotminders VS Others"
+    },
+    {
+      "type": "text",
+      "id": "brand_name",
+      "label": "Your Brand Name",
+      "default": "Spotminders"
+    },
+    {
+      "type": "text",
+      "id": "others_name",
+      "label": "Competitors Name",
+      "default": "Others"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Row",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Feature Icon"
+        },
+        {
+          "type": "text",
+          "id": "feature_label",
+          "label": "Feature Label",
+          "default": "Apple Certification"
+        },
+        {
+          "type": "image_picker",
+          "id": "spotminders_icon",
+          "label": "Spotminders Status Icon (Check)"
+        },
+        {
+          "type": "textarea",
+          "id": "spotminders_text",
+          "label": "Spotminders Feature Text",
+          "default": "Official MFi Certified By Apple"
+        },
+        {
+          "type": "image_picker",
+          "id": "others_icon",
+          "label": "Others Status Icon (Cross)"
+        },
+        {
+          "type": "textarea",
+          "id": "others_text",
+          "label": "Others Feature Text",
+          "default": "Uncertified And Unsecure Tracking"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison Table",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "feature_label": "Apple Certification",
+            "spotminders_text": "Official MFi Certified By Apple",
+            "others_text": "Uncertified And Unsecure Tracking"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_label": "Design & Build",
+            "spotminders_text": "Ultra-Thin 1.8mm Premium Design With High-Quality Materials",
+            "others_text": "Low-Cost PVC That Is Softer And Breaks Easily"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "feature_label": "NTC Overheat Protection",
+            "spotminders_text": "Yes",
+            "others_text": "No"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

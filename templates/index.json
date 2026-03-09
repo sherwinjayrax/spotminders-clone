@@ -1,0 +1,624 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "homepage_hero_f3akzA": {
+      "type": "homepage-hero",
+      "name": "Hero Banner",
+      "settings": {
+        "bg_image_mobile": "shopify://shop_images/spotminders-latest-mobile.webp",
+        "bg_image_desktop": "shopify://shop_images/spotminders-latest.webp",
+        "heading_italic": "Never Lose",
+        "heading_regular": "What Matters Again",
+        "subheading": "Ultra-slim trackers for your essentials. Works with Apple Find My.",
+        "button_label": "Shop Now",
+        "button_link": "shopify://collections",
+        "badge_1_text": "100 Day Money Back Guarantee",
+        "badge_2_text": "Apple MFI Certified"
+      }
+    },
+    "featured_bundles_nniePM": {
+      "type": "featured-bundles",
+      "blocks": {
+        "bundle_card_aCfJML": {
+          "type": "bundle_card",
+          "settings": {
+            "image": "shopify://shop_images/spotminders-traveler-bundle.webp",
+            "title": "Spotminders Traveler Bundle",
+            "description": "Includes 1 PRO Card, 1 Tracking Card, 1 Smart Tag, 1 Passport Cover, 1 Wireless Charger & 1 S...",
+            "compare_price": "$264.00",
+            "sale_price": "$159.00",
+            "link": ""
+          }
+        },
+        "bundle_card_Ab7YQJ": {
+          "type": "bundle_card",
+          "settings": {
+            "image": "shopify://shop_images/spotminders-pro-set.webp",
+            "title": "Spotminders PRO Set",
+            "description": "Includes 4 PRO Tracking Cards, 2 Smart Tags & 1 Wireless Charger- advanced tracking for every...",
+            "compare_price": "$303.00",
+            "sale_price": "$185.00",
+            "link": ""
+          }
+        },
+        "bundle_card_i7Tjfb": {
+          "type": "bundle_card",
+          "settings": {
+            "image": "shopify://shop_images/spotminders-complete-set.webp",
+            "title": "Complete Spotminders Set",
+            "description": "Includes 2× Tracking Cards (Black & Pink), 2× SmartTag, 1× Passport Cover, 1× Wireless Charge...",
+            "compare_price": "$342.00",
+            "sale_price": "$171.00",
+            "link": ""
+          }
+        },
+        "bundle_card_4W9GQk": {
+          "type": "bundle_card",
+          "settings": {
+            "image": "shopify://shop_images/spotminders-family-set.webp",
+            "title": "Family Protection Pack",
+            "description": "Keep the whole family connected. Includes 4 Smart Tags, 4 Tracking Cards & a Wireless Charger...",
+            "compare_price": "$321.00",
+            "sale_price": "$183.00",
+            "link": ""
+          }
+        },
+        "bundle_card_D9GUYC": {
+          "type": "bundle_card",
+          "settings": {
+            "image": "shopify://shop_images/spotminders-valentines-set.webp",
+            "title": "Valentine's Day Bundle - Special Edition",
+            "description": "The gift you’ll both use every day.Track what matters with Apple Find My - because love means loo...",
+            "compare_price": "",
+            "sale_price": "$109.00",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "bundle_card_aCfJML",
+        "bundle_card_Ab7YQJ",
+        "bundle_card_i7Tjfb",
+        "bundle_card_4W9GQk",
+        "bundle_card_D9GUYC"
+      ],
+      "name": "Featured Bundles",
+      "settings": {
+        "eyebrow": "Ending soon. Don't miss it.",
+        "title": "Winter Sale Bundles",
+        "button_label": "Shop All",
+        "button_link": ""
+      }
+    },
+    "trustpilot_reviews_cyMT3y": {
+      "type": "trustpilot-reviews",
+      "blocks": {
+        "review_cL4eNp": {
+          "type": "review",
+          "settings": {
+            "title": "Fabulous product",
+            "review_text": "Fabulous product. Easy to install. We have them in our wallets, suitcases and the car...",
+            "author_name": "JayDub",
+            "time_ago": "27 minutes ago"
+          }
+        },
+        "review_NUhPaB": {
+          "type": "review",
+          "settings": {
+            "title": "I sent in a support email hoping for a ...",
+            "review_text": "I sent in a support email as I was having trouble installing the card. Spotminders responded within minutes and helped me get it working perfectly!",
+            "author_name": "Gene L. Fagelson",
+            "time_ago": "2 hours ago"
+          }
+        },
+        "review_48nwPi": {
+          "type": "review",
+          "settings": {
+            "title": "Just want to say I thank...",
+            "review_text": "Just want to say I thanks he's tracking cards are very nice and work perfectly. Great product!",
+            "author_name": "Rick Lee",
+            "time_ago": "3 hours ago"
+          }
+        },
+        "review_drcprH": {
+          "type": "review",
+          "settings": {
+            "title": "Excellent customer serv...",
+            "review_text": "Unfortunately I can't rate the product as I didn't notice it came with a charging cable that doesn't work in Australia.",
+            "author_name": "Donna Gutzeit",
+            "time_ago": "14 hours ago"
+          }
+        },
+        "review_cJgc7U": {
+          "type": "review",
+          "settings": {
+            "title": "Works exactly as advertised",
+            "review_text": "The tracking card fits perfectly in my wallet and the battery lasts for months. Very impressed with the quality!",
+            "author_name": "Michael Chen",
+            "time_ago": "1 day ago"
+          }
+        },
+        "review_UzgVGB": {
+          "type": "review",
+          "settings": {
+            "title": "Peace of mind",
+            "review_text": "I always misplace my wallet. This card has saved me so many times already. Worth every penny!",
+            "author_name": "Sarah Johnson",
+            "time_ago": "2 days ago"
+          }
+        }
+      },
+      "block_order": [
+        "review_cL4eNp",
+        "review_NUhPaB",
+        "review_48nwPi",
+        "review_drcprH",
+        "review_cJgc7U",
+        "review_UzgVGB"
+      ],
+      "name": "Trustpilot Reviews",
+      "settings": {
+        "heading": "Why 100,000+ others are fans",
+        "show_trustpilot_footer": true,
+        "rating": "4.9",
+        "total_reviews": "2,300 reviews",
+        "trustpilot_url": ""
+      }
+    },
+    "about_n7Pdky": {
+      "type": "about",
+      "name": "About",
+      "settings": {
+        "title": "About Spotminders",
+        "paragraph_1": "At Spotminders, we didn't set out to create just another gadget. We started with a simple goal - to solve the everyday stress of losing what matters most.",
+        "paragraph_2": "Every product is designed to bring peace of mind to real people living real lives.",
+        "image": "shopify://shop_images/about-image.webp"
+      }
+    },
+    "features_XgBKbn": {
+      "type": "features",
+      "blocks": {
+        "feature_QjHjBc": {
+          "type": "feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/seamless-tracking-icon.svg?v=1741160392",
+            "title": "Seamless Tracking",
+            "description": "Designed for precise location detection, Spotminders integrates with Apple Find My® to help you track your wallet instantly, no additional apps required."
+          }
+        },
+        "feature_jirMTn": {
+          "type": "feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/cound-alerts-icon.svg?v=1741161373",
+            "title": "Instant Sound Alerts",
+            "description": "A built-in ringer lets you trigger a loud sound directly from your iPhone, making it easy to locate misplaced items within range."
+          }
+        },
+        "feature_YMeTt4": {
+          "type": "feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/rechargeble-icon.svg?v=1741161400",
+            "title": "Rechargeable & Durable",
+            "description": "A 5-month battery life per charge ensures long-term use, while the water-resistant design protects against everyday wear."
+          }
+        }
+      },
+      "block_order": [
+        "feature_QjHjBc",
+        "feature_jirMTn",
+        "feature_YMeTt4"
+      ],
+      "name": "Features",
+      "settings": {
+        "title": "Ensuring You Never Lose What Matters"
+      }
+    },
+    "cta_banner_qMJxfB": {
+      "type": "cta-banner",
+      "name": "CTA Banner",
+      "settings": {
+        "bg_image": "shopify://shop_images/kv-findsmy-banner.webp",
+        "card_image": "shopify://shop_images/card_group.webp",
+        "badge_1": "Locate with Apple Find My",
+        "badge_2": "Ultra - Slim Design",
+        "heading": "One More Step",
+        "subtext": "Stay one step ahead, track more, lose less. Designed For everything you can't afford to lose.",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections"
+      }
+    },
+    "comparison_yRbTr9": {
+      "type": "comparison",
+      "blocks": {
+        "feature_zk8p87": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/quality-certificate.svg",
+            "feature_label": "Apple Certification",
+            "spotminders_icon": "shopify://shop_images/check-circle.svg",
+            "spotminders_text": "Official MFi Certified by Apple",
+            "others_icon": "shopify://shop_images/wrong-circle.svg",
+            "others_text": "Uncertified And Unsecure Tracking"
+          }
+        },
+        "feature_cprYJk": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/quality-certificate.svg",
+            "feature_label": "Design & Build",
+            "spotminders_icon": "shopify://shop_images/check-circle.svg",
+            "spotminders_text": "Ultra-Thin 1.8mm Premium Design With High-Quality Materials",
+            "others_icon": "shopify://shop_images/wrong-circle.svg",
+            "others_text": "Low-Cost PVC That Is Softer And Breaks Easily"
+          }
+        },
+        "feature_7YLgTW": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/temperature.svg",
+            "feature_label": "NTC Overheat Protection",
+            "spotminders_icon": "shopify://shop_images/check-circle.svg",
+            "spotminders_text": "Yes",
+            "others_icon": "shopify://shop_images/wrong-circle.svg",
+            "others_text": "No"
+          }
+        },
+        "feature_4nkkHw": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/laser.svg",
+            "feature_label": "Laser Engraving SN Number",
+            "spotminders_icon": "shopify://shop_images/check-circle.svg",
+            "spotminders_text": "Each Tracking Card has a laser-engraved SN number",
+            "others_icon": "shopify://shop_images/wrong-circle.svg",
+            "others_text": "No SN number"
+          }
+        },
+        "feature_ByPkJW": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/battery-bolt.svg",
+            "feature_label": "Battery",
+            "spotminders_icon": "shopify://shop_images/check-circle.svg",
+            "spotminders_text": "Reliable quality, no bulging or overheating",
+            "others_icon": "shopify://shop_images/wrong-circle.svg",
+            "others_text": "Risks of bulging, overheating and fire hazards"
+          }
+        },
+        "feature_8hQJDz": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/bolt-thunder.svg",
+            "feature_label": "Wireless Charging Compatibility",
+            "spotminders_icon": "shopify://shop_images/check-circle.svg",
+            "spotminders_text": "Higher quality wireless charging chips",
+            "others_icon": "shopify://shop_images/wrong-circle.svg",
+            "others_text": "Low-cost chips with limited compatibility"
+          }
+        },
+        "feature_ejgYVA": {
+          "type": "feature",
+          "settings": {
+            "icon_image": "shopify://shop_images/warranty.svg",
+            "feature_label": "Warranty",
+            "spotminders_icon": "shopify://shop_images/check-circle.svg",
+            "spotminders_text": "Lifetime warranty",
+            "others_icon": "shopify://shop_images/wrong-circle.svg",
+            "others_text": "1 year warranty"
+          }
+        }
+      },
+      "block_order": [
+        "feature_zk8p87",
+        "feature_cprYJk",
+        "feature_7YLgTW",
+        "feature_4nkkHw",
+        "feature_ByPkJW",
+        "feature_8hQJDz",
+        "feature_ejgYVA"
+      ],
+      "name": "Comparison Table",
+      "settings": {
+        "title": "Spotminders VS Others",
+        "brand_name": "Spotminders",
+        "others_name": "Others"
+      }
+    },
+    "tracking_card_features_gaXKiV": {
+      "type": "tracking-card-features",
+      "blocks": {
+        "cf_feature_pbPXJE": {
+          "type": "cf_feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/ultra-slim-text_50x50.svg?v=1741179948",
+            "label": "Ultra-Slim Design",
+            "description": "<p>Spotminders tracker is just 1.8mm thin(equivalent to 2 credit cards), fitting seamlessly into any wallet. Attach with your wallet, ID card, luggage tag, passports, electronic devices and more. Make your life more convenient.</p>"
+          }
+        },
+        "cf_feature_QiB7Ly": {
+          "type": "cf_feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/wireless-icon_50x50.svg?v=1741181306",
+            "label": "Wireless Charging",
+            "description": "<p>Simplify charging with wireless technology. A full 2-hour charge lasts up to 5 months, as indicated by a color-changing LED light. The card is reusable multiple times, making it more economical. </p>"
+          }
+        },
+        "cf_feature_cEnTw3": {
+          "type": "cf_feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/play-sound-icon_50x50.svg?v=1741181407",
+            "label": "Play Sound",
+            "description": "<p>Within a Bluetooth range of up to 300 feet, you can trigger the built-in speaker to play a sound and locate your wallet using your phone. This feature is compatible with Apple devices and offers easy tracking through the Find My app. (Please note that Android devices are not supported.)</p>"
+          }
+        },
+        "cf_feature_ePQaqw": {
+          "type": "cf_feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/waterproof-icon_50x50.svg?v=1741181413",
+            "label": "Waterproof",
+            "description": "<p>Our tracking card is waterproof, rated IP67, which means it remains fully functional after being submerged in up to 3 feet of water for 30 minutes — ensuring durability and reliability in various conditions. You can use it in every weather condition and for outdoor use as well.</p>"
+          }
+        },
+        "cf_feature_THeYc6": {
+          "type": "cf_feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/left-behind-icon_50x50.svg?v=1741181412",
+            "label": "Left-Behind Remind",
+            "description": "<p>When card is out of Bluetooth range, your iPhone will receive a notification reminding you last location before disconnection. You can view the most recent location on the \"Find My\" app. (Free app, without any subscription fees.)</p>"
+          }
+        },
+        "cf_feature_F9EzGe": {
+          "type": "cf_feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/lost-mode-icon_50x50.svg?v=1741181412",
+            "label": "Lost Mode",
+            "description": "<p>Activate Lost Mode for your \"Find My\" wallet tracker. Find your belongings with the help of hundreds of millions of Apple devices in the \"Find My\" network. Additionally, when it’s detected by an Apple device in the network, you’ll automatically get a notification.</p>"
+          }
+        },
+        "cf_feature_Gc7dTK": {
+          "type": "cf_feature",
+          "settings": {
+            "icon_src": "//www.spotminders.com/cdn/shop/files/privacy-icon_50x50.svg?v=1741181412",
+            "label": "Privacy Protection",
+            "description": "<p>Guaranteed Data Security. Spotminders will never store your location data and history for public. All information about your location is anonymous and encrypted.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "cf_feature_pbPXJE",
+        "cf_feature_QiB7Ly",
+        "cf_feature_cEnTw3",
+        "cf_feature_ePQaqw",
+        "cf_feature_THeYc6",
+        "cf_feature_F9EzGe",
+        "cf_feature_Gc7dTK"
+      ],
+      "name": "Tracking Card Features",
+      "settings": {
+        "heading": "Tracking Card Features",
+        "subtext": "We designed Spotminders to track essentials effortlessly. Slim, rechargeable, and Apple Find My® compatible—here's everything it offers:",
+        "card_image": "shopify://shop_images/spotminders-card-double.webp"
+      }
+    },
+    "setup_QnG4Xz": {
+      "type": "setup",
+      "blocks": {
+        "step_L7egBG": {
+          "type": "step",
+          "settings": {
+            "tab_label": "Connect Card",
+            "image": "shopify://shop_images/how-gif1.webp",
+            "step_title": "Connect to Apple Find My",
+            "step_heading": "Bring it near your iPhone and tap once.",
+            "step_description": "That's all it takes. No apps. No setup stress. Your Tracking Card is ready in seconds."
+          }
+        },
+        "step_6eHhf4": {
+          "type": "step",
+          "settings": {
+            "tab_label": "Add to Wallet",
+            "image": "shopify://shop_images/how-gif2.webp",
+            "step_title": "Store it Safely",
+            "step_heading": "Slide it into your wallet, bag, or passport.",
+            "step_description": "It's slim, secure, and stays out of sight until you need it."
+          }
+        },
+        "step_p7iDdx": {
+          "type": "step",
+          "settings": {
+            "tab_label": "Track & Ring",
+            "image": "shopify://shop_images/how-gif3.webp",
+            "step_title": "Track It, Ping It, Find It",
+            "step_heading": "Use the Find My app to check its location.",
+            "step_description": "If it's nearby, tap Play Sound to hear it clearly even through bags or cushions."
+          }
+        }
+      },
+      "block_order": [
+        "step_L7egBG",
+        "step_6eHhf4",
+        "step_p7iDdx"
+      ],
+      "name": "Setup Steps",
+      "settings": {
+        "title": "Set it up in under 45 seconds",
+        "subtitle": "Most customers connect and start tracking in under a minute. Here's how it works:"
+      }
+    },
+    "customer_reviews_hhw9PX": {
+      "type": "customer-reviews",
+      "blocks": {
+        "crv_review_8QrrAq": {
+          "type": "crv_review",
+          "settings": {
+            "quote": "After frantically returning to Walmart for my \"lost\" wallet (it was under the car seat), I ordered a tracking card. Two months later, it's already prevented another wallet hunt. Best purchase ever!",
+            "avatar": "shopify://shop_images/tony.jpg",
+            "name": "Tony McTighe"
+          }
+        },
+        "crv_photo_cnL6bP": {
+          "type": "crv_photo",
+          "settings": {
+            "photo": "shopify://shop_images/tony.jpg",
+            "alt": "Happy customer"
+          }
+        },
+        "crv_review_c6Bak8": {
+          "type": "crv_review",
+          "settings": {
+            "quote": "When my flight rerouted without my luggage, my tracking card showed my bag's separate journey. I knew it was just an hour behind—waited and got $50 from the airline! Saved me from a night without essentials after a long day of travel.",
+            "avatar": "shopify://shop_images/mark.jpg",
+            "name": "Mark"
+          }
+        },
+        "crv_photo_XLBrdx": {
+          "type": "crv_photo",
+          "settings": {
+            "photo": "shopify://shop_images/mark.jpg",
+            "alt": "Happy customer"
+          }
+        },
+        "crv_review_wgCjLg": {
+          "type": "crv_review",
+          "settings": {
+            "quote": "Bought these as gifts! Everyone was so happy, that I ordered more for myself and my husband! Thank you, team for acting fast when there was an address issue and resolving it so quickly!",
+            "avatar": "shopify://shop_images/reelika.webp",
+            "name": "Reelika Käis"
+          }
+        },
+        "crv_photo_jUewER": {
+          "type": "crv_photo",
+          "settings": {
+            "photo": "shopify://shop_images/reelika.webp",
+            "alt": "Happy customer"
+          }
+        },
+        "crv_review_i9Qm8P": {
+          "type": "crv_review",
+          "settings": {
+            "quote": "This is a great tool to have, especially if you’re concerned about losing your wallet. It has the ability to send an audible sound to find your device. Pairing is very easy. It’s thinner than my previous card locator and much easier to use.",
+            "avatar": "shopify://shop_images/jerick.webp",
+            "name": "Jerick L."
+          }
+        },
+        "crv_photo_zgCrPy": {
+          "type": "crv_photo",
+          "settings": {
+            "photo": "shopify://shop_images/jerick.webp",
+            "alt": "Happy customer"
+          }
+        }
+      },
+      "block_order": [
+        "crv_review_8QrrAq",
+        "crv_photo_cnL6bP",
+        "crv_review_c6Bak8",
+        "crv_photo_XLBrdx",
+        "crv_review_wgCjLg",
+        "crv_photo_jUewER",
+        "crv_review_i9Qm8P",
+        "crv_photo_zgCrPy"
+      ],
+      "name": "Customer Reviews Slider",
+      "settings": {
+        "heading": "Loved by 100,000+ customers"
+      }
+    },
+    "faq_homepage_dnyPhJ": {
+      "type": "faq-homepage",
+      "blocks": {
+        "hfaq_item_P9pMxi": {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "How does Spotminders Tracking Card work?",
+            "answer": "<p>The Spotminders Tracking Card utilizes the Apple Find My Network to seamlessly track your wallet and other essential items. Simply integrate it with your iOS device using the Find My app, and you can easily <br/>locate your belongings whenever needed.</p>"
+          }
+        },
+        "hfaq_item_XHcqmm": {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "Is the card compatible with non-Apple devices?",
+            "answer": "<p>Currently, the Spotminders Tracking Card is optimized for use only with Apple devices and the Find My app. However, we are continuously exploring opportunities to expand compatibility with other platforms in the future.</p>"
+          }
+        },
+        "hfaq_item_qKGaxT": {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "How slim is the design of the card?",
+            "answer": "<p>The Spotminders Tracking Card features an ultra-slim design, measuring just 1.8mm thin. It seamlessly fits into your wallet without adding bulk or discomfort.</p>"
+          }
+        },
+        "hfaq_item_3JbnVa": {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "Can I track multiple items with the tracking card?",
+            "answer": "<p>Yes, the Spotminders Tracking Card is not limited to just your wallet. You can use it to track various items such as luggages, bags, phones, passports, and more, providing comprehensive tracking solutions for your everyday essentials.</p>"
+          }
+        },
+        "hfaq_item_AYcrTx": {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "Does the card require charging?",
+            "answer": "<p>Yes, the Spotminders Tracking Card features wireless charging capability for your convenience. Simply place it on a compatible charging pad to recharge when needed. A full charge lasts up to 5 months, indicated by a color-changing LED light. Reusable multiple times, more economical.</p>"
+          }
+        },
+        "hfaq_item_wfWqUc": {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "Is it waterproof?",
+            "answer": "<p>Yes, our tracking card is waterproof. It is rated IP67, which means it remains fully functional after being submerged in up to 3 feet of water for 30 minutes — ensuring durability and reliability in various conditions.</p>"
+          }
+        },
+        "hfaq_item_eBJmRe": {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "How can I contact customer support for assistance?",
+            "answer": "<p>For any inquiries or assistance regarding Spotminders products, including the Tracking Card, please reach out to our customer support  team via email at support@spotminders.com or through our website's contact form. We're here to help!</p>"
+          }
+        },
+        "hfaq_item_VVRccz": {
+          "type": "hfaq_item",
+          "settings": {
+            "question": "Can I place Spotminders in my checked luggage?",
+            "answer": "<p>Yes, Spotminders contain a low-capacity lithium battery (under 1 Wh) that complies with most international airline standards. However, some specific airlines restrict active trackers in checked luggage. While uncommon, we recommend checking your airline’s latest policy before travel.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "hfaq_item_P9pMxi",
+        "hfaq_item_XHcqmm",
+        "hfaq_item_qKGaxT",
+        "hfaq_item_3JbnVa",
+        "hfaq_item_AYcrTx",
+        "hfaq_item_wfWqUc",
+        "hfaq_item_eBJmRe",
+        "hfaq_item_VVRccz"
+      ],
+      "name": "Home FAQ",
+      "settings": {
+        "heading": "Frequently Asked Questions"
+      }
+    }
+  },
+  "order": [
+    "homepage_hero_f3akzA",
+    "featured_bundles_nniePM",
+    "trustpilot_reviews_cyMT3y",
+    "about_n7Pdky",
+    "features_XgBKbn",
+    "cta_banner_qMJxfB",
+    "comparison_yRbTr9",
+    "tracking_card_features_gaXKiV",
+    "setup_QnG4Xz",
+    "customer_reviews_hhw9PX",
+    "faq_homepage_dnyPhJ"
+  ]
+}

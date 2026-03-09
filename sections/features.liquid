@@ -1,0 +1,286 @@
+{% comment %}
+  Features Section
+  - Centered heading + Apple Find My badge
+  - Feature cards with icon src URL + title + description
+  - Mobile: stacked single column cards
+  - Tablet (768px): 3-column grid
+  - Desktop (1024px): refined spacing
+  - Mobile-first CSS, BEM methodology
+{% endcomment %}
+
+<section class="features" id="features-{{ section.id }}">
+  <div class="features__inner">
+    <!-- Header -->
+    <div class="features__header">
+      {%- if section.settings.title != blank -%}
+        <h2 class="features__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.apple_badge -%}
+        <img
+          src="{{ section.settings.apple_badge | image_url }}"
+          width="{{ section.settings.apple_badge.width }}"
+          height="{{ section.settings.apple_badge.height }}"
+          alt="{{ section.settings.apple_badge.alt }}"
+          style="max-width: 120px;"
+        >
+      {%- endif -%}
+    </div>
+
+    <!-- Feature Cards -->
+    <ul class="features__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="features__card" {{ block.shopify_attributes }}>
+          <div class="features__card-header">
+            {%- if block.settings.icon_src != blank -%}
+              <div class="features__icon-wrap">
+                <img
+                  class="features__icon"
+                  src="{{ block.settings.icon_src }}"
+                  alt="{{ block.settings.title }}"
+                  loading="lazy"
+                  width="56"
+                  height="56"
+                >
+              </div>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h3 class="features__card-title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.description != blank -%}
+            <p class="features__card-desc">{{ block.settings.description }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* ============================================================
+     FEATURES — Mobile-first | BEM | Breakpoints: 768px, 1024px
+     ============================================================ */
+
+  .features {
+    background-color: rgba(21, 69, 119, 0.1);
+    padding: 56px 20px 64px;
+  }
+
+  .features__inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* ── Header ─────────────────────────────────────────── */
+  .features__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .features__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 400;
+    color: #000;
+    text-align: center;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── Grid ────────────────────────────────────────────── */
+  .features__grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 16px;
+  }
+
+  /* ── Card ────────────────────────────────────────────── */
+  .features__card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .features__card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  /* ── Icon ────────────────────────────────────────────── */
+  .features__icon-wrap {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .features__icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* ── Card Title ──────────────────────────────────────── */
+  .features__card-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 400;
+    color: #000;
+    line-height: normal;
+  }
+
+  /* ── Card Description ────────────────────────────────── */
+  .features__card-desc {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.6);
+    line-height: 1.5;
+  }
+
+  /* ============================================================
+     TABLET — 768px: centered header, 3-column grid
+     ============================================================ */
+  @media screen and (min-width: 768px) {
+    .features {
+      padding: 64px 32px 72px;
+    }
+
+    .features__title {
+      font-size: 28px;
+    }
+
+    .features__inner {
+      gap: 48px;
+    }
+
+    .features__header {
+      align-items: center;
+      text-align: center;
+      gap: 22px;
+    }
+
+    .features__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* ============================================================
+     DESKTOP — 1024px
+     ============================================================ */
+  @media screen and (min-width: 1024px) {
+    .features {
+      padding: 80px 60px 88px;
+    }
+
+    .features__inner {
+      gap: 56px;
+    }
+
+    .features__title {
+      font-size: 32px;
+    }
+
+    .features__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .features__card {
+      padding: 24px;
+    }
+
+    .features__card-title {
+      font-size: 22px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Features",
+  "tag": "section",
+  "class": "features-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Heading",
+      "default": "Ensuring You Never Lose What Matters"
+    },
+    {
+      "type": "image_picker",
+      "id": "apple_badge",
+      "label": "Apple badge logo"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon_src",
+          "label": "Icon URL",
+          "info": "Paste a full URL to any image (CDN, assets, external source). e.g. https://cdn.shopify.com/s/files/.../icon.png"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Describe this feature in a couple of sentences."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Seamless Tracking",
+            "description": "Designed for precise location detection, Spotminders integrates with Apple Find My® to help you track your wallet instantly, no additional apps required."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Instant Sound Alerts",
+            "description": "A built-in ringer lets you trigger a loud sound directly from your iPhone, making it easy to locate misplaced items within range."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Rechargeable & Durable",
+            "description": "A 5-month battery life per charge ensures long-term use, while the water-resistant design protects against everyday wear."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

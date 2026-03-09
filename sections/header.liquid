@@ -1,0 +1,434 @@
+<header class="spotminders-header">
+  <div class="header-wrapper">
+    <button class="header__hamburger" aria-label="Toggle menu">
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+      <span class="hamburger__line"></span>
+    </button>
+
+    <a href="{{ routes.root_url }}" class="header__title">
+      <img src="{{ 'spotminders-logo.png' | asset_url }}" alt="Spotminders logo" width="262" height="47">
+    </a>
+
+    <!-- Desktop Menu (visible on larger screens) -->
+    <nav class="header__desktop-menu">
+      <a
+        href="{{ routes.collections_url }}"
+        class="desktop-menu__item desktop-menu__item--dropdown"
+        style="text-decoration: none;"
+      >
+        <button class="inter-semibold desktop-menu__link">
+          Products
+          <svg class="menu__arrow" width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </a>
+
+      <a href="{{ routes.root_url }}" class="inter-semibold desktop-menu__item desktop-menu__link">
+        Winter Sale Bundles
+      </a>
+
+      <a href="{{ routes.root_url }}" class="inter-semibold desktop-menu__item desktop-menu__link">
+        Track Your Order
+      </a>
+
+      <a
+        href="{{ routes.root_url }}"
+        class="inter-semibold desktop-menu__item desktop-menu__item--dropdown"
+        style="text-decoration: none;"
+      >
+        <button class="inter-semibold desktop-menu__link">
+          Company
+          <svg class="menu__arrow" width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </button>
+      </a>
+
+      <a href="{{ routes.root_url }}" class="inter-semibold desktop-menu__item desktop-menu__link"> Why Spotminders</a>
+
+      <div class="desktop-menu__item desktop-menu__language">English</div>
+
+      <div class="desktop-menu__item desktop-menu__currency">
+        <img src="https://flagcdn.com/w20/us.png" alt="USD" width="20" height="15">
+        USD $
+      </div>
+    </nav>
+    <div class="header__cart">
+      <a href="{{ routes.cart_url }}" aria-label="Shopping cart">
+        {{ 'cart.svg' | inline_asset_content }}
+        {% if cart.item_count > 0 %}
+          <sup class="cart__count">{{ cart.item_count }}</sup>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div class="menu__overlay"></div>
+<!-- Mobile/Slide-out Menu -->
+<aside class="mobile-menu" id="mobileMenu">
+  <div class="mobile-menu__content">
+    <a href="{{ routes.collections_url }}" class="menu__section" style="text-decoration: none;">
+      <button class="menu__item menu__item--expandable">
+        Products
+        <svg class="menu__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </a>
+
+    <div class="menu__section">
+      <a href="{{ routes.root_url }}" class="menu__item">Winter Sales Bundle</a>
+    </div>
+
+    <div class="menu__section">
+      <a href="{{ routes.root_url }}" class="menu__item"> Track Your Order </a>
+    </div>
+
+    <a href="{{ routes.root_url }}" class="menu__section" style="text-decoration: none;">
+      <button class="menu__item menu__item--expandable">
+        Company
+        <svg class="menu__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </button>
+    </a>
+
+    <div class="menu__section">
+      <a href="{{ routes.root_url }}" class="menu__item"> Why Spotminders </a>
+    </div>
+
+    <div class="menu__footer">
+      <div class="menu__language">English</div>
+      <div class="menu__currency">
+        <img src="https://flagcdn.com/w20/us.png" alt="USD" width="20" height="15">
+        USD $
+      </div>
+    </div>
+  </div>
+</aside>
+
+{% stylesheet %}
+  :root {
+    --header-height: 80px;
+    --color-text: #000000;
+    --color-background: #ffffff;
+    --color-border: #e5e5e5;
+  }
+
+  .shopify-section-group-header-group {
+    display: flex;
+  }
+
+  .spotminders-header {
+    display: flex;
+    flex-basis: 100%;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .header-wrapper {
+    height: var(--header-height);
+
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-background);
+    position: relative;
+    z-index: 1000;
+    padding-inline: 20px;
+  }
+
+  /* Hamburger Menu Button */
+  .header__hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    z-index: 1000;
+    position: relative;
+  }
+
+  .hamburger__line {
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-text);
+    transition: all 0.3s ease;
+  }
+
+  /* Transform hamburger to X when menu is open */
+  body.menu-open .header__hamburger .hamburger__line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  body.menu-open .header__hamburger .hamburger__line:nth-child(2) {
+    opacity: 0;
+  }
+
+  body.menu-open .header__hamburger .hamburger__line:nth-child(3) {
+    transform: rotate(-45deg) translate(3.5px, -4px);
+  }
+
+  .header__title {
+    display: grid;
+    place-items: center;
+    width: 132px;
+    height: 22px;
+  }
+
+  /* Cart Icon */
+  .header__cart {
+    position: relative;
+    z-index: 10001;
+  }
+
+  .header__cart a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--color-text);
+    position: relative;
+  }
+
+  .header__cart svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cart__count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--color-text);
+    color: var(--color-background);
+    font-size: 0.65rem;
+    font-weight: 600;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+  }
+
+  /* Overlay */
+  .menu__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  body.menu-open .menu__overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Mobile Slide-out Menu */
+  .mobile-menu {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 85%;
+    max-width: 400px;
+    height: 100vh;
+    background: #f5f5f5;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+    z-index: 1000;
+  }
+
+  body.menu-open .mobile-menu {
+    transform: translateX(0);
+  }
+
+  .mobile-menu__content {
+    padding: 1rem 1.5rem 2rem;
+    background: #f5f5f5;
+  }
+
+  .menu__section {
+    border-bottom: 1px solid #d0d0d0;
+  }
+
+  .menu__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 1.25rem 0;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    color: var(--color-text);
+    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .menu__arrow {
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .menu__item--expandable.active .menu__arrow {
+    transform: rotate(180deg);
+  }
+
+  .menu__footer {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+  }
+
+  .menu__language,
+  .menu__currency {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  /* Desktop Menu - Hidden on mobile */
+  .header__desktop-menu {
+    display: none;
+  }
+
+  /* Desktop Styles */
+  @media (min-width: 1024px) {
+    .header-wrapper {
+      width: 80%;
+      margin-inline: auto;
+    }
+
+    .header__hamburger {
+      display: none;
+    }
+
+    .mobile-menu,
+    .menu__overlay {
+      display: none;
+    }
+
+    .header__title {
+      position: static;
+      transform: none;
+    }
+
+    .header__desktop-menu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .desktop-menu__item {
+      position: relative;
+    }
+
+    .desktop-menu__link {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+      color: var(--color-text);
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .desktop-menu__language,
+    .desktop-menu__currency {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .desktop-menu__currency img {
+      display: block;
+    }
+  }
+
+  /* Prevent body scroll when menu is open */
+  body.menu-open {
+    overflow: hidden;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  document.addEventListener('DOMContentLoaded', function () {
+    const hamburger = document.querySelector('.header__hamburger');
+    const overlay = document.querySelector('.menu__overlay');
+    const expandableItems = document.querySelectorAll('.menu__item--expandable');
+
+    // Close menu function
+    function closeMenu() {
+      document.body.classList.remove('menu-open');
+    }
+
+    // Open menu function
+    function openMenu() {
+      document.body.classList.add('menu-open');
+    }
+
+    // Toggle menu with hamburger
+    hamburger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (document.body.classList.contains('menu-open')) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
+    });
+
+    // Close menu when clicking overlay
+    overlay.addEventListener('click', function () {
+      closeMenu();
+    });
+
+    // Handle expandable menu items
+    expandableItems.forEach((item) => {
+      item.addEventListener('click', function () {
+        this.classList.toggle('active');
+      });
+    });
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Spotminders Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

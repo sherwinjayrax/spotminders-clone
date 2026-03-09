@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "t:general.footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "show_phone": true,
+        "phone": "+1 (978) 722-4866",
+        "show_address": true,
+        "address_line1": "8 The Green, Suite B",
+        "address_line2": "Dover",
+        "address_line3": "DE 19901",
+        "address_line4": "USA",
+        "hours_weekday": "Mo - Fr: 9am - 6pm",
+        "hours_weekend": "Sat - Sun: 10am- 4pm",
+        "email": "support@spotminders.com",
+        "main_menu": "spotminders-footer-main-menu",
+        "quick_links_menu": "spotminders-footer-quick-links-1",
+        "show_payment_icons": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

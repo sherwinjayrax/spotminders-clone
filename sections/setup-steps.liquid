@@ -1,0 +1,534 @@
+<section id="how-to-setup" class="setup-guide-section" data-section-id="{{ section.id }}">
+  <div class="setup-guide-container">
+    {% if section.settings.heading != blank %}
+      <h2 class="setup-guide-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.settings.subheading != blank %}
+      <p class="setup-guide-subheading">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <div class="setup-guide-wrapper">
+      <div class="setup-guide-slider" data-slider>
+        {% for block in section.blocks %}
+          <div class="setup-item" data-step="{{ forloop.index }}" {{ block.shopify_attributes }}>
+            <div class="item-visual-container">
+              <div class="item-device-mockup">
+                {% if block.settings.image != blank %}
+                  <div class="device-display">
+                    {{
+                      block.settings.image
+                      | image_url: width: 600
+                      | image_tag: loading: 'lazy', alt: block.settings.step_title, class: 'item-screenshot'
+                    }}
+                  </div>
+                {% else %}
+                  <div class="device-display device-display-placeholder">
+                    <div class="placeholder-content">
+                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+
+              {% if forloop.index < section.blocks.size %}
+                <div class="item-arrow">
+                  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 16H26M26 16L19 9M26 16L19 23" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="item-content">
+              <div class="item-label inter-semibold">Step {{ forloop.index }}</div>
+              {% if block.settings.step_title != blank %}
+                <div class="item-title-phone">{{ block.settings.step_title }}</div>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Base Styles */
+  .setup-guide-section {
+    padding: 80px 0;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 80%, #d0dae4 100%);
+    overflow: hidden;
+  }
+
+  .setup-guide-container {
+    display: flex;
+    flex-direction: column;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .setup-guide-heading {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin: 0 0 12px;
+    color: #000;
+    line-height: 1.1;
+  }
+
+  .setup-guide-subheading {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: center;
+    color: #0009;
+    opacity: 0.7;
+    line-height: 1.2;
+  }
+
+  .setup-guide-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .setup-guide-slider {
+    display: flex;
+    gap: 0;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: grab;
+    user-select: none;
+    padding: 0 0 40px;
+    will-change: transform;
+  }
+
+  .setup-guide-slider.dragging {
+    cursor: grabbing;
+    transition: none;
+  }
+
+  /* Item Container */
+  .setup-item {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+  }
+
+  .item-visual-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+
+  /* Arrow Between Items */
+  .item-device-mockup {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .device-display {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .item-screenshot {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .device-display-placeholder {
+    width: 100%;
+    aspect-ratio: 9 / 19.5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+  }
+
+  .placeholder-content {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  /* Arrow Between Items */
+  .item-arrow {
+    color: #2d7ba6;
+    flex-shrink: 0;
+    display: none;
+    opacity: 0.8;
+  }
+
+  /* Item Content */
+  .item-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 !important;
+    align-items: center;
+  }
+
+  .item-label {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    font-size: 20px;
+    font-weight: inherit;
+    letter-spacing: -0.01em;
+    color: #000;
+  }
+
+  .item-title-phone {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #000;
+    background-color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+  }
+
+  /* Tablet View - Show 3 items */
+  @media screen and (min-width: 768px) {
+    .setup-guide-slider {
+      gap: 20px;
+    }
+
+    .setup-guide-heading {
+      font-size: 28px;
+    }
+
+    .setup-item {
+      flex: 0 0 calc(33.333% - 14px);
+      min-width: 280px;
+    }
+
+    .item-arrow {
+      display: block;
+    }
+
+    .item-device-mockup {
+      max-width: 260px;
+    }
+
+    .item-label {
+      font-size: 22px;
+    }
+  }
+
+  /* Desktop View - Show all items */
+  @media screen and (min-width: 1200px) {
+    .setup-guide-section {
+      padding: 100px 40px;
+    }
+
+    .setup-guide-wrapper {
+      overflow: visible;
+    }
+
+    .setup-guide-heading {
+      font-size: 32px;
+    }
+
+    .setup-guide-slider {
+      gap: 32px;
+      padding: 20px 0 40px;
+      overflow: visible;
+    }
+
+    .setup-item {
+      flex: 0 0 auto;
+      width: auto;
+      max-width: 300px;
+    }
+
+    .item-device-mockup {
+      max-width: 280px;
+    }
+
+    .item-label {
+      font-size: 22px;
+    }
+  }
+
+  /* Large Desktop */
+  @media screen and (min-width: 1600px) {
+    .setup-guide-slider {
+      gap: 48px;
+    }
+
+    .setup-guide-heading {
+      font-size: 32px;
+    }
+
+    .item-device-mockup {
+      max-width: 300px;
+    }
+
+    .item-label {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    'use strict';
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const sliders = document.querySelectorAll('[data-slider]');
+
+      sliders.forEach(function (slider) {
+        let startPos = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+        let isDragging = false;
+        let startTime = 0;
+        let velocity = 0;
+
+        const wrapper = slider.parentElement;
+        const items = slider.querySelectorAll('.setup-item');
+        const totalItems = items.length;
+
+        // Prevent default image drag
+        slider.querySelectorAll('img').forEach(function (img) {
+          img.addEventListener('dragstart', function (e) {
+            e.preventDefault();
+          });
+          img.style.pointerEvents = 'none';
+        });
+
+        function getPositionX(event) {
+          return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+        }
+
+        function setSliderPosition() {
+          slider.style.transform = 'translateX(' + currentTranslate + 'px)';
+        }
+
+        function getSliderConstraints() {
+          const wrapperWidth = wrapper.offsetWidth;
+
+          // For desktop (1200px+), check if content overflows
+          if (window.innerWidth >= 1200) {
+            // Get the actual width of all items
+            let totalWidth = 0;
+            items.forEach(function (item, index) {
+              totalWidth += item.offsetWidth;
+              if (index < items.length - 1) {
+                totalWidth += 32; // gap between items
+              }
+            });
+
+            // If content fits, no dragging needed
+            if (totalWidth <= wrapperWidth) {
+              return {
+                min: 0,
+                max: 0,
+                canDrag: false,
+              };
+            }
+
+            return {
+              min: wrapperWidth - totalWidth - 80, // with padding
+              max: 0,
+              canDrag: true,
+            };
+          }
+
+          // For mobile and tablet
+          const sliderWidth = slider.scrollWidth;
+          return {
+            min: Math.min(0, wrapperWidth - sliderWidth - 40),
+            max: 0,
+            canDrag: true,
+          };
+        }
+
+        function touchStart(event) {
+          const constraints = getSliderConstraints();
+
+          // If everything fits or can't drag, don't allow dragging
+          if (!constraints.canDrag || constraints.min === 0) return;
+
+          isDragging = true;
+          startPos = getPositionX(event);
+          startTime = Date.now();
+          velocity = 0;
+
+          slider.classList.add('dragging');
+          slider.style.cursor = 'grabbing';
+        }
+
+        function touchMove(event) {
+          if (!isDragging) return;
+
+          const currentPosition = getPositionX(event);
+          const diff = currentPosition - startPos;
+          const constraints = getSliderConstraints();
+
+          // Calculate velocity for momentum
+          const now = Date.now();
+          const timeDiff = now - startTime;
+          if (timeDiff > 0) {
+            velocity = diff / timeDiff;
+          }
+
+          currentTranslate = prevTranslate + diff;
+
+          // Apply boundaries with resistance
+          if (currentTranslate > constraints.max) {
+            const overDrag = currentTranslate - constraints.max;
+            currentTranslate = constraints.max + overDrag * 0.3;
+          } else if (currentTranslate < constraints.min) {
+            const overDrag = currentTranslate - constraints.min;
+            currentTranslate = constraints.min + overDrag * 0.3;
+          }
+
+          setSliderPosition();
+        }
+
+        function touchEnd() {
+          if (!isDragging) return;
+
+          isDragging = false;
+          slider.classList.remove('dragging');
+          slider.style.cursor = 'grab';
+
+          const constraints = getSliderConstraints();
+
+          // Apply momentum
+          const momentum = velocity * 200;
+          currentTranslate += momentum;
+
+          // Enforce boundaries
+          if (currentTranslate > constraints.max) {
+            currentTranslate = constraints.max;
+          } else if (currentTranslate < constraints.min) {
+            currentTranslate = constraints.min;
+          }
+
+          prevTranslate = currentTranslate;
+          setSliderPosition();
+        }
+
+        // Mouse Events
+        slider.addEventListener('mousedown', touchStart);
+        slider.addEventListener('mouseup', touchEnd);
+        slider.addEventListener('mouseleave', touchEnd);
+        slider.addEventListener('mousemove', touchMove);
+
+        // Touch Events
+        slider.addEventListener('touchstart', touchStart, { passive: true });
+        slider.addEventListener('touchend', touchEnd, { passive: true });
+        slider.addEventListener('touchmove', touchMove, { passive: true });
+
+        // Prevent context menu
+        slider.addEventListener('contextmenu', function (e) {
+          e.preventDefault();
+          return false;
+        });
+
+        // Handle window resize
+        let resizeTimer;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            currentTranslate = 0;
+            prevTranslate = 0;
+            setSliderPosition();
+          }, 250);
+        });
+
+        // Initialize
+        setSliderPosition();
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Setup Steps Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How to setup"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Follow these simple steps to connect your Spotminders Tracking Card."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Setup Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Step Image"
+        },
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step Title",
+          "default": "Tap to continue"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Setup Steps Slider",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "Open \"Find My\" App"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "Tap \"Add Item\""
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "Tap \"On\" your Tracking Card"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "Tap \"Other Supported Item\""
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_title": "This Item is Linked to Your Apple ID"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

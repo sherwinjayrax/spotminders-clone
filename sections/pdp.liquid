@@ -1,0 +1,958 @@
+{{ 'pdp.css' | asset_url | stylesheet_tag }}
+
+<section class="product-bundles-section">
+  <div class="product-bundles-grid">
+    <!-- Left Side: Product Showcase -->
+    <div class="product-showcase">
+      <div class="product-carousel">
+        <div class="carousel-navigation">
+          <button class="carousel-btn carousel-prev" aria-label="Previous">←</button>
+          <button class="carousel-btn carousel-next" aria-label="Next">→</button>
+        </div>
+
+        <div class="product-image-wrapper">
+          <div class="product-images-track">
+            {% assign product = all_products[section.settings.product_handle] %}
+            {% if product.media.size > 0 %}
+              {% for media in product.media %}
+                <div class="product-image-slide">
+                  {% if media.media_type == 'image' %}
+                    <img
+                      src="{{ media | image_url: width: 800 }}"
+                      alt="{{ media.alt | escape }}"
+                      width="800"
+                      height="800"
+                      class="product-image"
+                      loading="lazy"
+                    >
+                  {% endif %}
+                </div>
+              {% endfor %}
+            {% else %}
+              <div class="product-image-slide">
+                {{ 'product-1' | placeholder_svg_tag: 'product-image' }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="carousel-dots"></div>
+      </div>
+
+      <div class="hassle-free-banner">
+        <div class="hassle-icon">
+          <svg width="43" height="44" viewBox="0 0 43 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M28.8577 13.7896C27.3052 12.2371 25.3271 11.1798 23.1736 10.7514C21.0202 10.3231 18.7881 10.5429 16.7596 11.3831C14.7311 12.2234 12.9973 13.6463 11.7774 15.4719C10.5576 17.2975 9.90651 19.4438 9.90651 21.6395C9.90651 23.8351 10.5576 25.9814 11.7774 27.807C12.9973 29.6327 14.7311 31.0555 16.7596 31.8958C18.7881 32.736 21.0202 32.9559 23.1736 32.5275C25.3271 32.0992 27.3052 31.0419 28.8577 29.4893C30.9396 27.4074 32.1092 24.5837 32.1092 21.6395C32.1092 18.6952 30.9396 15.8715 28.8577 13.7896ZM21.0078 9.23543C23.4611 9.23543 25.8593 9.96292 27.8992 11.3259C29.939 12.6889 31.5289 14.6261 32.4677 16.8927C33.4065 19.1592 33.6522 21.6533 33.1736 24.0594C32.6949 26.4656 31.5136 28.6758 29.7788 30.4105C28.0441 32.1453 25.8339 33.3266 23.4277 33.8053C21.0216 34.2839 18.5275 34.0382 16.261 33.0994C13.9944 32.1605 12.0572 30.5707 10.6942 28.5308C9.33123 26.491 8.60374 24.0928 8.60374 21.6395C8.60391 18.3498 9.91081 15.1949 12.237 12.8687C14.5632 10.5425 17.7181 9.2356 21.0078 9.23543ZM15.7815 21.9965C15.6554 21.8791 15.581 21.7164 15.5748 21.5441C15.5686 21.3719 15.6311 21.2042 15.7485 21.078C15.8659 20.9518 16.0286 20.8775 16.2009 20.8713C16.3731 20.8651 16.5408 20.9276 16.667 21.045L19.6832 23.8557L25.3258 18.0618C25.3853 18.0006 25.4562 17.9518 25.5346 17.918C25.6129 17.8843 25.6972 17.8663 25.7825 17.8651C25.8678 17.8639 25.9525 17.8795 26.0317 17.9111C26.111 17.9426 26.1833 17.9894 26.2444 18.0489C26.3056 18.1084 26.3544 18.1793 26.3882 18.2577C26.4219 18.336 26.4399 18.4203 26.4411 18.5056C26.4423 18.5909 26.4267 18.6756 26.3952 18.7548C26.3636 18.8341 26.3168 18.9064 26.2573 18.9675L20.1811 25.207C20.123 25.2695 20.0531 25.3199 19.9755 25.3554C19.8979 25.3909 19.814 25.4107 19.7287 25.4138C19.6434 25.4169 19.5584 25.4031 19.4784 25.3733C19.3984 25.3435 19.3251 25.2982 19.2627 25.2401L15.7815 21.9965ZM23.2395 2.36394C25.0405 3.45995 25.5503 3.58005 27.6473 3.37504C29.8583 3.15892 30.1744 3.30975 31.3415 5.18586C32.4412 6.95359 32.8561 7.2857 34.8226 7.97284C36.8834 8.69303 37.0976 8.96423 37.3573 11.1338C37.605 13.2014 37.8434 13.6863 39.3181 15.1587C40.9185 16.7568 40.9949 17.128 40.2906 19.2996C39.6212 21.3636 39.6212 21.9149 40.2906 23.9786C40.9948 26.1503 40.9185 26.5215 39.3181 28.1195C37.8433 29.5923 37.605 30.077 37.3573 32.1446C37.0976 34.3141 36.8832 34.5854 34.8226 35.3055C32.8563 35.9926 32.4412 36.3247 31.3415 38.0925C30.1745 39.9686 29.8583 40.1194 27.6474 39.9033C25.5504 39.6983 25.0406 39.8184 23.2396 40.9144C21.2285 42.1382 20.7871 42.138 18.7763 40.9144C16.9753 39.8184 16.4655 39.6983 14.3684 39.9033C12.1573 40.1194 11.8413 39.9685 10.6743 38.0925C9.57453 36.3247 9.15949 35.9926 7.1931 35.3055C5.13239 34.5853 4.91816 34.3141 4.65842 32.1446C4.41077 30.0771 4.17244 29.592 2.69758 28.1195C1.09724 26.5214 1.02093 26.1503 1.72518 23.9787C2.39449 21.9147 2.39449 21.3634 1.72518 19.2996C1.02093 17.1281 1.09715 16.7569 2.69758 15.1588C4.17235 13.6861 4.41068 13.2014 4.65842 11.1337C4.91816 8.96423 5.13248 8.69294 7.1931 7.97284C9.15949 7.2857 9.57453 6.95359 10.6742 5.18577C11.8412 3.30975 12.1573 3.15883 14.3683 3.37504C16.4653 3.58005 16.9753 3.45986 18.7762 2.36394C20.7871 1.14022 21.2284 1.14013 23.2395 2.36394ZM21.0078 0.144531C22.8335 0.144531 24.2626 1.7687 25.6121 2.08522C26.9679 2.40326 28.8997 1.567 30.4597 2.33215C32.0243 3.09963 32.5355 5.13848 33.5695 5.96838C34.6036 6.79829 36.701 6.8531 37.7784 8.19541C38.8592 9.54219 38.4621 11.6108 39.0495 12.808C39.6386 14.0092 41.5304 14.9919 41.9345 16.713C42.1697 17.7155 41.8503 18.7005 41.5273 19.6967C40.9491 21.479 40.9492 21.7992 41.5273 23.5818C41.8503 24.5779 42.1697 25.5629 41.9345 26.5654C41.5308 28.2865 39.6386 29.2692 39.0495 30.4704C38.4621 31.6682 38.8592 33.7367 37.7784 35.083C36.7009 36.4255 34.6047 36.4794 33.5695 37.3101C32.5343 38.1408 32.0243 40.1794 30.4597 40.9469C28.8996 41.712 26.9679 40.8752 25.6121 41.1938C24.2624 41.5104 22.8336 43.1345 21.0078 43.1345C19.182 43.1345 17.7532 41.5104 16.4036 41.1938C15.0477 40.8758 13.116 41.712 11.556 40.9469C9.99137 40.1794 9.48022 38.1406 8.44611 37.3106C7.41199 36.4806 5.31457 36.4258 4.23728 35.0832C3.15651 33.7367 3.55364 31.6681 2.96609 30.4706C2.37694 29.2693 0.485152 28.2866 0.0811263 26.5656C-0.154071 25.5631 0.165317 24.5781 0.488377 23.582C1.06652 21.7997 1.06652 21.4795 0.488377 19.6969C0.165317 18.7006 -0.154071 17.7158 0.0811263 16.7132C0.484884 14.9923 2.37694 14.0096 2.96609 12.8082C3.55355 11.6104 3.15651 9.54192 4.23728 8.19559C5.31466 6.85301 7.4111 6.79865 8.44611 5.96838C9.48112 5.13812 9.99137 3.09963 11.556 2.33215C13.1161 1.567 15.0476 2.40326 16.4036 2.08522C17.7531 1.7687 19.1821 0.144531 21.0078 0.144531Z" fill="black"></path>
+          </svg>
+        </div>
+        <p style="font-weight: inherit;">
+          Enjoy <span class="inter-semibold">{{ section.settings.return_days }} days of hassle-free returns,</span> with
+          less than 1% of customers asking for their money back.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Side: Product Options -->
+    <div class="product-options">
+      <div class="product-header">
+        <h1 class="inter-semibold">{{ section.settings.main_title }}</h1>
+        <p class="product-description">{{ section.settings.description }}</p>
+      </div>
+
+      <div class="bundle-section">
+        <h3 class="inter-semibold">
+          Bundle & Save: <span style="font-weight: 400;">{{ section.settings.bundle_quantity }}</span>
+        </h3>
+
+        <div class="bundle-options">
+          {% for block in section.blocks %}
+            {% if block.type == 'bundle' %}
+              <div
+                class="bundle-card {% if block.settings.is_best_seller %}best-seller active{% endif %}"
+                data-variant-id="{{ block.settings.variant_id }}"
+                data-price="{{ block.settings.price }}"
+                data-original-price="{{ block.settings.original_price }}"
+                data-quantity="{{ block.settings.quantity }}"
+              >
+                <div class="bundle-image">
+                  {% if block.settings.bundle_image %}
+                    <img
+                      src="{{ block.settings.bundle_image | image_url: width: 160 }}"
+                      alt="{{ block.settings.title | escape }}"
+                      width="{{ block.settings.bundle_image.width }}"
+                      height="{{ block.settings.bundle_image.height }}"
+                      loading="lazy"
+                    >
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  {% endif %}
+                </div>
+                <div class="bundle-title inter-semibold">{{ block.settings.title }}</div>
+                <div class="bundle-prices">
+                  <div class="bundle-price inter-semibold">${{ block.settings.price }}</div>
+                  {% if block.settings.original_price %}
+                    <div class="bundle-original-price">${{ block.settings.original_price }}</div>
+                  {% endif %}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="color-section">
+        <h4 class="inter-semibold">Color:</h4>
+        <div class="color-grid">
+          {% assign product = all_products[section.settings.product_handle] %}
+          {% if product.variants.size > 0 %}
+            {% for variant in product.variants %}
+              {% assign color = variant.option1 %}
+              <div
+                class="color-item {% if forloop.first %}active{% endif %}"
+                data-variant-id="{{ variant.id }}"
+                data-color="{{ color }}"
+                data-price="{{ variant.price | money_without_currency }}"
+                data-available="{{ variant.available }}"
+              >
+                <div class="color-box">
+                  {% if variant.featured_image %}
+                    <img
+                      src="{{ variant.featured_image | image_url: width: 150 }}"
+                      alt="{{ variant.title | escape }}"
+                      class="variant-image"
+                      width="{{ variant.featured_image.width }}"
+                      height="{{ variant.featured_image.height }}"
+                      loading="lazy"
+                    >
+                  {% elsif variant.image %}
+                    <img
+                      src="{{ variant.image | image_url: width: 150 }}"
+                      alt="{{ variant.title | escape }}"
+                      class="variant-image"
+                      width="{{ variant.image.width }}"
+                      height="{{ variant.image.height }}"
+                      loading="lazy"
+                    >
+                  {% else %}
+                    {{ 'product-1' | placeholder_svg_tag: 'variant-image' }}
+                  {% endif %}
+                </div>
+                <div class="color-label">{{ color }}</div>
+                <div class="color-quantity">
+                  <button class="qty-btn-mini qty-minus" type="button">-</button>
+                  <span class="qty-value">0</span>
+                  <button class="qty-btn-mini qty-plus" type="button">+</button>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <div
+              class="color-item active"
+              data-variant-id=""
+              data-color="Black"
+              data-available="true"
+            >
+              <div class="color-box">
+                {{ 'product-1' | placeholder_svg_tag: 'variant-image' }}
+              </div>
+              <div class="color-label">Black</div>
+              <div class="color-quantity">
+                <button class="qty-btn-mini qty-minus" type="button">-</button>
+                <span class="qty-value">0</span>
+                <button class="qty-btn-mini qty-plus" type="button">+</button>
+              </div>
+            </div>
+            <div
+              class="color-item"
+              data-variant-id=""
+              data-color="Pink"
+              data-available="true"
+            >
+              <div class="color-box">
+                {{ 'product-1' | placeholder_svg_tag: 'variant-image' }}
+              </div>
+              <div class="color-label">Pink</div>
+              <div class="color-quantity">
+                <button class="qty-btn-mini qty-minus" type="button">-</button>
+                <span class="qty-value">0</span>
+                <button class="qty-btn-mini qty-plus" type="button">+</button>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="promo-banner">
+        <div class="promo-icon">
+          <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.99592 16.5C6.89716 16.5 5.86368 16.2932 4.89546 15.8796C3.93269 15.466 3.08414 14.8918 2.34982 14.1571C1.6155 13.4224 1.03893 12.5707 0.620092 11.602C0.206697 10.6333 0 9.59932 0 8.5C0 7.40068 0.206697 6.36667 0.620092 5.39796C1.03893 4.42925 1.6155 3.57755 2.34982 2.84286C3.08414 2.10816 3.93269 1.53401 4.89546 1.12041C5.86368 0.706803 6.89716 0.5 7.99592 0.5C9.09468 0.5 10.1282 0.706803 11.0964 1.12041C12.0646 1.53401 12.9159 2.10816 13.6502 2.84286C14.3845 3.57755 14.9584 4.42925 15.3717 5.39796C15.7906 6.36667 16 7.40068 16 8.5C16 9.59932 15.7906 10.6333 15.3717 11.602C14.9584 12.5707 14.3845 13.4224 13.6502 14.1571C12.9159 14.8918 12.0646 15.466 11.0964 15.8796C10.1282 16.2932 9.09468 16.5 7.99592 16.5ZM6.48649 12.949H9.86436C9.95682 12.949 10.0303 12.9218 10.0847 12.8673C10.139 12.8075 10.1662 12.734 10.1662 12.6469C10.1662 12.5707 10.139 12.5027 10.0847 12.4429C10.0303 12.383 9.95682 12.3531 9.86436 12.3531H8.48547V7.19388C8.48547 7.09592 8.45827 7.01701 8.40388 6.95714C8.34948 6.89184 8.27061 6.85918 8.16726 6.85918H6.5436C6.45657 6.85918 6.38586 6.88912 6.33146 6.94898C6.27707 7.00884 6.24987 7.07959 6.24987 7.16122C6.24987 7.23741 6.27707 7.30544 6.33146 7.36531C6.38586 7.42517 6.45657 7.4551 6.5436 7.4551H7.87353V12.3531H6.48649C6.39946 12.3531 6.32602 12.383 6.26619 12.4429C6.2118 12.5027 6.1846 12.5707 6.1846 12.6469C6.1846 12.734 6.2118 12.8075 6.26619 12.8673C6.32602 12.9218 6.39946 12.949 6.48649 12.949ZM7.9796 5.17755C8.16998 5.17755 8.33044 5.11497 8.46099 4.9898C8.59153 4.85918 8.65681 4.70136 8.65681 4.51633C8.65681 4.32585 8.59153 4.16531 8.46099 4.03469C8.33044 3.89864 8.16998 3.83061 7.9796 3.83061C7.79466 3.83061 7.6342 3.89864 7.49822 4.03469C7.36767 4.16531 7.3024 4.32585 7.3024 4.51633C7.3024 4.70136 7.36767 4.85918 7.49822 4.9898C7.6342 5.11497 7.79466 5.17755 7.9796 5.17755Z" fill="#a90f33"></path>
+          </svg>
+        </div>
+        <p style="color: #000; font-size: 14px;">Congrats! You've got 2 free cards.</p>
+      </div>
+
+      <button class="add-to-cart-btn" id="add-to-cart">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span>ADD TO CART</span>
+        <span class="price-info">
+          <span class="original-price">$220.00</span>
+          <span class="current-price">$132.00</span>
+        </span>
+      </button>
+
+      <div class="bottom-info">
+        <div class="sold-out-badge">● Almost sold out</div>
+        <div class="shipping-info">🇵🇭 <span class="inter-semibold">FREE</span> Shipping over $50</div>
+      </div>
+
+      <!-- Product Details Dropdown Section - FULLY CUSTOMIZABLE VIA SCHEMA -->
+      {% if section.blocks.size > 0 %}
+        <div class="product-details-section">
+          {% for block in section.blocks %}
+            {% if block.type == 'dropdown' %}
+              <div class="detail-dropdown" {{ block.shopify_attributes }}>
+                <button class="detail-dropdown-header" type="button">
+                  <span>{{ block.settings.title }}</span>
+                  <span class="dropdown-icon">
+                    {%- if block.settings.default_open %}−{% else %}+{% endif -%}
+                  </span>
+                </button>
+                <div class="detail-dropdown-content {% if block.settings.default_open %}active{% endif %}">
+                  {{ block.settings.content }}
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      <!-- End Product Details Dropdown Section -->
+      <div class="jump-to-section">
+        <h3 class="jump-to-title">Jump to:</h3>
+        <div class="jump-to-buttons">
+          <a href="#top-benefits" class="jump-to-btn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 12L8 4M8 12L4 8M8 12L12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Top Benefits
+          </a>
+          <a href="#comparison" class="jump-to-btn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 12L8 4M8 12L4 8M8 12L12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Spotminders VS Others
+          </a>
+          <a href="#how-to-setup" class="jump-to-btn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 12L8 4M8 12L4 8M8 12L12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            How To Setup
+          </a>
+          <a href="#faqs" class="jump-to-btn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 12L8 4M8 12L4 8M8 12L12 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Faqs
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Add highlighted border for active bundle */
+  .bundle-card.active {
+    border: 2px solid #1e3a5f;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.15);
+  }
+
+  .jump-to-section {
+    padding-top: 24px;
+  }
+
+  .jump-to-title {
+    font-size: 16px;
+    font-weight: inherit;
+    color: #000;
+    margin: 0 0 16px 0;
+  }
+
+  .jump-to-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .jump-to-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px;
+    background: #ffffff;
+    border: 1px solid #000;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: inherit;
+    color: #000;
+    text-decoration: none;
+  }
+
+  .jump-to-btn svg {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .jump-to-buttons {
+      gap: 10px;
+    }
+
+    .jump-to-btn {
+      font-size: 14px;
+      padding: 10px 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .jump-to-btn {
+      flex: 1 1 calc(50% - 5px);
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    // Image Slider Implementation
+    const track = document.querySelector('.product-images-track');
+    const slides = document.querySelectorAll('.product-image-slide');
+    const dotsContainer = document.querySelector('.carousel-dots');
+    const prevBtn = document.querySelector('.carousel-prev');
+    const nextBtn = document.querySelector('.carousel-next');
+
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    // Create dots based on number of slides
+    function createDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('carousel-dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    // Update slider position
+    function updateSlider() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      // Update dots
+      document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentIndex);
+      });
+
+      // Update button states
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === totalSlides - 1;
+    }
+
+    // Go to specific slide
+    function goToSlide(index) {
+      currentIndex = index;
+      updateSlider();
+    }
+
+    // Next slide
+    function nextSlide() {
+      if (currentIndex < totalSlides - 1) {
+        currentIndex++;
+        updateSlider();
+      }
+    }
+
+    // Previous slide
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateSlider();
+      }
+    }
+
+    // Event listeners
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    // Touch/swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    track.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    track.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      if (touchEndX < touchStartX - 50) nextSlide();
+      if (touchEndX > touchStartX + 50) prevSlide();
+    }
+
+    // Initialize
+    if (totalSlides > 0) {
+      createDots();
+      updateSlider();
+    }
+
+    // Color variant selection and quantity management - DECLARE FIRST
+    const colorItems = document.querySelectorAll('.color-item');
+    let variantQuantities = {};
+
+    // Initialize quantities for all variants
+    colorItems.forEach((item) => {
+      const variantId = item.dataset.variantId;
+      if (variantId) {
+        variantQuantities[variantId] = 0;
+      }
+    });
+
+    // Update promo message based on total quantity
+    function updatePromoMessage() {
+      const totalQty = Object.values(variantQuantities).reduce((sum, qty) => sum + qty, 0);
+      const promoText = document.querySelector('.promo-banner p');
+      const activeBundle = document.querySelector('.bundle-card.active');
+
+      if (promoText) {
+        if (totalQty === 0) {
+          promoText.innerHTML = 'Select a bundle to get started!';
+        } else if (totalQty >= 3) {
+          const bundleQty = activeBundle ? parseInt(activeBundle.dataset.quantity) : 0;
+
+          if (totalQty === bundleQty) {
+            const freeCards = Math.floor(totalQty / 3);
+            promoText.innerHTML = `Congrats! You've got ${freeCards} free card${freeCards > 1 ? 's' : ''}.`;
+          } else if (totalQty > bundleQty) {
+            promoText.innerHTML = "You've unlocked our best deal. Add more cards anytime.";
+          } else {
+            const freeCards = Math.floor(totalQty / 3);
+            promoText.innerHTML = `Congrats! You've got ${freeCards} free card${freeCards > 1 ? 's' : ''}.`;
+          }
+        } else {
+          promoText.innerHTML = `Add ${3 - totalQty} more card${3 - totalQty > 1 ? 's' : ''} to get a free card!`;
+        }
+      }
+    }
+
+    // Update bundle quantity display
+    function updateBundleDisplay() {
+      const totalQty = Object.values(variantQuantities).reduce((sum, qty) => sum + qty, 0);
+      const bundleQuantityEl = document.querySelector('.bundle-section h3 span');
+
+      if (bundleQuantityEl && totalQty > 0) {
+        bundleQuantityEl.textContent = `${totalQty} Card${totalQty > 1 ? 's' : ''}`;
+      } else if (bundleQuantityEl) {
+        bundleQuantityEl.textContent = '0 Cards';
+      }
+    }
+
+    // Update price dynamically based on quantity
+    function updateDynamicPrice() {
+      const totalQty = Object.values(variantQuantities).reduce((sum, qty) => sum + qty, 0);
+      const currentPriceEl = document.querySelector('.add-to-cart-btn .current-price');
+      const originalPriceEl = document.querySelector('.add-to-cart-btn .original-price');
+
+      if (totalQty === 0) {
+        if (currentPriceEl) currentPriceEl.textContent = '$0.00';
+        if (originalPriceEl) originalPriceEl.style.display = 'none';
+        return;
+      }
+
+      const pricePerCard = 44.0;
+      const fullPrice = (totalQty * pricePerCard).toFixed(2);
+
+      let discountedPrice;
+      let showOriginalPrice = false;
+
+      if (totalQty >= 5) {
+        const paidCards = Math.ceil((totalQty * 3) / 5);
+        discountedPrice = (paidCards * pricePerCard).toFixed(2);
+        showOriginalPrice = true;
+      } else if (totalQty >= 3) {
+        const paidCards = Math.ceil((totalQty * 2) / 3);
+        discountedPrice = (paidCards * pricePerCard).toFixed(2);
+        showOriginalPrice = true;
+      } else {
+        discountedPrice = fullPrice;
+        showOriginalPrice = false;
+      }
+
+      if (currentPriceEl) {
+        currentPriceEl.textContent = '$' + discountedPrice;
+      }
+
+      if (originalPriceEl) {
+        if (showOriginalPrice) {
+          originalPriceEl.textContent = '$' + fullPrice;
+          originalPriceEl.style.display = 'inline';
+        } else {
+          originalPriceEl.style.display = 'none';
+        }
+      }
+    }
+
+    // Initialize prices from active bundle (best seller)
+    const initialBundle = document.querySelector('.bundle-card.active');
+    if (initialBundle) {
+      const price = initialBundle.dataset.price;
+      const originalPrice = initialBundle.dataset.originalPrice;
+      const bundleQty = parseInt(initialBundle.dataset.quantity) || 0;
+
+      const currentPriceEl = document.querySelector('.add-to-cart-btn .current-price');
+      const originalPriceEl = document.querySelector('.add-to-cart-btn .original-price');
+
+      if (currentPriceEl && price) {
+        currentPriceEl.textContent = '$' + price;
+      }
+
+      if (originalPriceEl && originalPrice) {
+        originalPriceEl.textContent = '$' + originalPrice;
+      }
+
+      // Auto-populate first color with bundle quantity
+      if (bundleQty > 0 && colorItems.length > 0) {
+        const firstColorItem = colorItems[0];
+        const qtyValue = firstColorItem.querySelector('.qty-value');
+        qtyValue.textContent = bundleQty;
+        const variantId = firstColorItem.dataset.variantId;
+        if (variantId) {
+          variantQuantities[variantId] = bundleQty;
+        }
+        firstColorItem.classList.add('active');
+      }
+
+      // Update bundle quantity display text
+      const bundleQuantityEl = document.querySelector('.bundle-section h3 span');
+      if (bundleQuantityEl && bundleQty > 0) {
+        bundleQuantityEl.textContent = `${bundleQty} Card${bundleQty > 1 ? 's' : ''}`;
+      }
+    }
+
+    // Initialize bundle display and promo message
+    updateBundleDisplay();
+    updatePromoMessage();
+
+    // Bundle selection with dynamic updates
+    document.querySelectorAll('.bundle-card').forEach((card) => {
+      card.addEventListener('click', function () {
+        document.querySelectorAll('.bundle-card').forEach((c) => c.classList.remove('active'));
+        this.classList.add('active');
+
+        // Get bundle data
+        const price = this.dataset.price;
+        const originalPrice = this.dataset.originalPrice;
+        const bundleQty = parseInt(this.dataset.quantity) || 1;
+
+        // Reset all variant quantities to 0
+        colorItems.forEach((item) => {
+          const qtyValue = item.querySelector('.qty-value');
+          qtyValue.textContent = '0';
+          const variantId = item.dataset.variantId;
+          if (variantId) {
+            variantQuantities[variantId] = 0;
+          }
+        });
+
+        // Set the first available color to bundle quantity
+        const firstColorItem = colorItems[0];
+        if (firstColorItem) {
+          const qtyValue = firstColorItem.querySelector('.qty-value');
+          qtyValue.textContent = bundleQty;
+          const variantId = firstColorItem.dataset.variantId;
+          if (variantId) {
+            variantQuantities[variantId] = bundleQty;
+          }
+
+          // Activate first color
+          colorItems.forEach((i) => i.classList.remove('active'));
+          firstColorItem.classList.add('active');
+        }
+
+        // Update price in Add to Cart button
+        const currentPriceEl = document.querySelector('.add-to-cart-btn .current-price');
+        const originalPriceEl = document.querySelector('.add-to-cart-btn .original-price');
+
+        if (currentPriceEl) {
+          currentPriceEl.textContent = '$' + price;
+        }
+
+        if (originalPriceEl && originalPrice) {
+          originalPriceEl.textContent = '$' + originalPrice;
+          originalPriceEl.style.display = 'inline';
+        } else if (originalPriceEl) {
+          originalPriceEl.style.display = 'none';
+        }
+
+        // Update bundle quantity display and promo message
+        updateBundleDisplay();
+        updatePromoMessage();
+      });
+    });
+
+    // Handle color box clicks
+    colorItems.forEach((item) => {
+      const colorBox = item.querySelector('.color-box');
+
+      colorBox.addEventListener('click', function () {
+        const isAvailable = item.dataset.available === 'true';
+
+        if (!isAvailable) {
+          alert('This color is currently out of stock');
+          return;
+        }
+
+        // Update active state
+        colorItems.forEach((i) => i.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+
+    // Handle quantity buttons for each color
+    colorItems.forEach((item) => {
+      const minusBtn = item.querySelector('.qty-minus');
+      const plusBtn = item.querySelector('.qty-plus');
+      const qtyValue = item.querySelector('.qty-value');
+      const variantId = item.dataset.variantId;
+
+      minusBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let currentQty = parseInt(qtyValue.textContent) || 0;
+        if (currentQty > 0) {
+          currentQty--;
+          qtyValue.textContent = currentQty;
+          if (variantId) {
+            variantQuantities[variantId] = currentQty;
+          }
+          updateBundleDisplay();
+          updatePromoMessage();
+          updateDynamicPrice();
+        }
+      });
+
+      plusBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let currentQty = parseInt(qtyValue.textContent) || 0;
+        currentQty++;
+        qtyValue.textContent = currentQty;
+        if (variantId) {
+          variantQuantities[variantId] = currentQty;
+        }
+        updateBundleDisplay();
+        updatePromoMessage();
+        updateDynamicPrice();
+      });
+    });
+
+    // Add to cart functionality
+    document.getElementById('add-to-cart').addEventListener('click', function () {
+      // Collect all variants with quantity > 0
+      const itemsToAdd = [];
+
+      Object.keys(variantQuantities).forEach((variantId) => {
+        const qty = variantQuantities[variantId];
+        if (qty > 0) {
+          itemsToAdd.push({
+            id: variantId,
+            quantity: qty,
+          });
+        }
+      });
+
+      if (itemsToAdd.length === 0) {
+        alert('Please select at least one item');
+        return;
+      }
+
+      // Add all items to cart
+      const addPromises = itemsToAdd.map((item) =>
+        fetch('/cart/add.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(item),
+        }).then((response) => response.json())
+      );
+
+      Promise.all(addPromises)
+        .then((results) => {
+          console.log('Added to cart:', results);
+          window.location.href = '/cart';
+        })
+        .catch((error) => {
+          console.error('Error:', error);
+          alert('Error adding to cart. Please try again.');
+        });
+    });
+
+    // Product Details Dropdown Functionality
+    const detailDropdowns = document.querySelectorAll('.detail-dropdown');
+
+    detailDropdowns.forEach((dropdown) => {
+      const header = dropdown.querySelector('.detail-dropdown-header');
+      const content = dropdown.querySelector('.detail-dropdown-content');
+      const icon = dropdown.querySelector('.dropdown-icon');
+
+      header.addEventListener('click', function () {
+        const isActive = content.classList.contains('active');
+
+        // Close all other dropdowns
+        detailDropdowns.forEach((otherDropdown) => {
+          if (otherDropdown !== dropdown) {
+            const otherContent = otherDropdown.querySelector('.detail-dropdown-content');
+            const otherIcon = otherDropdown.querySelector('.dropdown-icon');
+            otherContent.classList.remove('active');
+            otherIcon.textContent = '+';
+          }
+        });
+
+        // Toggle current dropdown
+        if (isActive) {
+          content.classList.remove('active');
+          icon.textContent = '+';
+        } else {
+          content.classList.add('active');
+          icon.textContent = '−';
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product Bundles",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product_handle",
+      "label": "Select Product"
+    },
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "Main Title",
+      "default": "SPOTMINDERS. Tracking Card"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Product Description",
+      "default": "Slip it in, set it up, and always know where your wallet is. Powered by Apple Find My."
+    },
+    {
+      "type": "text",
+      "id": "bundle_quantity",
+      "label": "Bundle Quantity Text",
+      "default": "5 Cards"
+    },
+    {
+      "type": "number",
+      "id": "return_days",
+      "label": "Return Days",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bundle",
+      "name": "Bundle Option",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "bundle_image",
+          "label": "Bundle Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Bundle Title",
+          "default": "Buy 3 Get + 2 FREE"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price",
+          "default": "132.00"
+        },
+        {
+          "type": "text",
+          "id": "original_price",
+          "label": "Original Price",
+          "default": "220.00"
+        },
+        {
+          "type": "number",
+          "id": "quantity",
+          "label": "Bundle Quantity",
+          "default": 5,
+          "info": "Number of items in this bundle"
+        },
+        {
+          "type": "text",
+          "id": "variant_id",
+          "label": "Shopify Variant ID"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_best_seller",
+          "label": "Mark as Best Seller",
+          "default": false,
+          "info": "The bundle marked as best seller will be active by default"
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "Product Detail Dropdown",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Dropdown Title",
+          "default": "Details & Size",
+          "info": "The heading text for this dropdown section"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Dropdown Content",
+          "default": "<p>Add your product details here. You can use <strong>bold text</strong>, lists, and more.</p>",
+          "info": "Supports HTML formatting including paragraphs, lists, bold, italic, etc."
+        },
+        {
+          "type": "checkbox",
+          "id": "default_open",
+          "label": "Open by Default",
+          "default": false,
+          "info": "Check this to have the dropdown expanded when the page loads"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Bundles",
+      "blocks": [
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "Buy 3 Get + 2 FREE",
+            "price": "132.00",
+            "original_price": "220.00",
+            "quantity": 5,
+            "is_best_seller": false
+          }
+        },
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "Buy 2 Get + 1 FREE",
+            "price": "88.00",
+            "original_price": "132.00",
+            "quantity": 3,
+            "is_best_seller": true
+          }
+        },
+        {
+          "type": "bundle",
+          "settings": {
+            "title": "1 Card",
+            "price": "44.00",
+            "original_price": "",
+            "quantity": 1,
+            "is_best_seller": false
+          }
+        },
+        {
+          "type": "dropdown",
+          "settings": {
+            "title": "Details & Size",
+            "content": "<p>Setup instructions will be displayed here.</p>",
+            "default_open": true
+          }
+        },
+        {
+          "type": "dropdown",
+          "settings": {
+            "title": "How to set-up Tracking Card",
+            "content": "<p>Setup instructions will be displayed here.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "dropdown",
+          "settings": {
+            "title": "Shipping & Returns",
+            "content": "<p>Shipping and returns information will be displayed here.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "dropdown",
+          "settings": {
+            "title": "Apple MFI certification",
+            "content": "<p>Apple MFI certification details will be displayed here.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "dropdown",
+          "settings": {
+            "title": "Lifetime Guarantee",
+            "content": "<p>Lifetime guarantee information will be displayed here.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "dropdown",
+          "settings": {
+            "title": "How does the tracking card work?",
+            "content": "<p>Tracking card functionality explanation will be displayed here.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "dropdown",
+          "settings": {
+            "title": "Are there any monthly fees?",
+            "content": "<p>Monthly fees information will be displayed here.</p>",
+            "default_open": false
+          }
+        },
+        {
+          "type": "dropdown",
+          "settings": {
+            "title": "Does the tracking card work with RFID-blocking wallets?",
+            "content": "<p>RFID compatibility information will be displayed here.</p>",
+            "default_open": false
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

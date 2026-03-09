@@ -1,0 +1,471 @@
+<section class="cf" id="card-features-{{ section.id }}">
+  <div class="cf__inner">
+    <!-- Header -->
+    <div class="cf__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="cf__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtext != blank -%}
+        <p class="cf__subtext">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Body: image + accordion -->
+    <div class="cf__body">
+      <!-- Left: Card image -->
+      <div class="cf__image-col">
+        {%- if section.settings.card_image != blank -%}
+          <img
+            class="cf__image"
+            src="{{ section.settings.card_image | image_url: width: 1000 }}"
+            alt="{{ section.settings.card_image.alt | default: section.settings.heading | escape }}"
+            loading="lazy"
+            width="1000"
+            height="{{ section.settings.card_image.height }}"
+          >
+        {%- endif -%}
+      </div>
+
+      <!-- Right: Accordion feature list -->
+      <div class="cf__accordion-col">
+        <ul class="cf__list" role="list">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'cf_feature' -%}
+              <li class="cf__item" {{ block.shopify_attributes }}>
+                <button class="cf__trigger" type="button" aria-expanded="false">
+                  <span class="cf__trigger-left">
+                    {%- if block.settings.icon_src != blank -%}
+                      <img
+                        class="cf__icon"
+                        src="{{ block.settings.icon_src }}"
+                        alt="Features dropdown"
+                        aria-hidden="true"
+                        width="24"
+                        height="24"
+                      >
+                    {%- endif -%}
+                    <span class="cf__feature-label">{{ block.settings.label }}</span>
+                  </span>
+                  <span class="cf__plus" aria-hidden="true">+</span>
+                </button>
+                {%- if block.settings.description != blank -%}
+                  <div class="cf__panel" hidden>
+                    <div class="cf__panel-content">
+                      {{ block.settings.description }}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ============================================================
+     CARD FEATURES (cf__) — Mobile-first | 768px, 1024px
+     ============================================================ */
+
+  .cf {
+    background-color: #0e0e0e;
+    padding: 64px 20px 72px;
+    border-radius: 20px;
+    margin: 16px;
+  }
+
+  .cf__inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  /* ── Header ──────────────────────────────────────────── */
+  .cf__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .cf__heading {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: #ffffff;
+    line-height: normal;
+  }
+
+  .cf__subtext {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    line-height: normal;
+    margin: 0 auto;
+    max-width: 540px;
+  }
+
+  /* ── Body ────────────────────────────────────────────── */
+  .cf__body {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* ── Image col ───────────────────────────────────────── */
+  .cf__image-col {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cf__image {
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Accordion col ───────────────────────────────────── */
+  .cf__accordion-col {
+    width: 100%;
+  }
+
+  .cf__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ── Item ────────────────────────────────────────────── */
+  .cf__item {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 14px 20px;
+    overflow: hidden;
+  }
+
+  /* ── Trigger ─────────────────────────────────────────── */
+  .cf__trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    gap: 12px;
+  }
+
+  .cf__trigger-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cf__icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    object-fit: contain;
+    display: block;
+  }
+
+  .cf__feature-label {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+    font-weight: 400;
+    color: #111111;
+    line-height: 1.3;
+  }
+
+  .cf__plus {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #111111;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    display: block;
+  }
+
+  .cf__item--open .cf__plus {
+    transform: rotate(45deg);
+  }
+
+  /* ── Panel ───────────────────────────────────────────── */
+  .cf__panel {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .cf__panel[hidden] {
+    display: block; /* override hidden so transition works */
+    max-height: 0;
+    visibility: hidden;
+  }
+
+  .cf__item--open .cf__panel {
+    max-height: 400px;
+    visibility: visible;
+  }
+
+  .cf__panel-content {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-top: 12px;
+    color: #000;
+    line-height: 1.65;
+  }
+
+  .cf__panel-content p {
+    margin: 0 0 10px;
+  }
+
+  .cf__panel-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ============================================================
+     TABLET — 768px
+     ============================================================ */
+  @media screen and (min-width: 768px) {
+    .cf {
+      padding: 72px 40px 80px;
+      border-radius: 24px;
+    }
+
+    .cf__heading {
+      font-size: 28px;
+    }
+
+    .cf__subtext {
+      font-size: 1rem;
+    }
+
+    .cf__body {
+      flex-direction: row;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .cf__image-col {
+      flex: 0 0 44%;
+      max-width: 44%;
+    }
+
+    .cf__image {
+      max-width: 100%;
+    }
+
+    .cf__accordion-col {
+      flex: 1;
+    }
+  }
+
+  /* ============================================================
+     DESKTOP — 1024px
+     ============================================================ */
+  @media screen and (min-width: 1024px) {
+    .cf {
+      padding: 88px 72px 96px;
+      margin: 24px;
+    }
+
+    .cf__heading {
+      font-size: 32px;
+    }
+
+    .cf__inner {
+      gap: 56px;
+    }
+
+    .cf__body {
+      gap: 64px;
+    }
+
+    .cf__image-col {
+      flex: 0 0 46%;
+      max-width: 46%;
+    }
+
+    .cf__item {
+      border-radius: 16px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var section = document.getElementById('card-features-{{ section.id }}');
+    if (!section) return;
+
+    var items = Array.prototype.slice.call(section.querySelectorAll('.cf__item'));
+
+    items.forEach(function (item) {
+      var trigger = item.querySelector('.cf__trigger');
+      var panel = item.querySelector('.cf__panel');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', function () {
+        var isOpen = item.classList.contains('cf__item--open');
+
+        // Close all
+        items.forEach(function (el) {
+          el.classList.remove('cf__item--open');
+          var t = el.querySelector('.cf__trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+
+        // Toggle clicked
+        if (!isOpen) {
+          item.classList.add('cf__item--open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // Close on outside click
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('#card-features-{{ section.id }}')) {
+        items.forEach(function (el) {
+          el.classList.remove('cf__item--open');
+          var t = el.querySelector('.cf__trigger');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Tracking Card Features",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tracking Card Features"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "We designed Spotminders to track essentials effortlessly. Slim, rechargeable, and Apple Find My® compatible—here's everything it offers:"
+    },
+    {
+      "type": "header",
+      "content": "Card Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "Stacked Card Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "cf_feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon_src",
+          "label": "Icon URL",
+          "info": "Paste the full path or URL to the icon image (SVG, PNG, etc.)."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Feature Label",
+          "default": "Feature Name"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description (shown on expand)",
+          "default": "<p>Describe this feature here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tracking Card Features",
+      "blocks": [
+        {
+          "type": "cf_feature",
+          "settings": {
+            "label": "Ultra-Slim Design",
+            "description": "<p>At just 1.8mm thin, it slides into any wallet slot without adding bulk.</p>"
+          }
+        },
+        {
+          "type": "cf_feature",
+          "settings": {
+            "label": "Wireless Charging",
+            "description": "<p>Charge effortlessly with any Qi-compatible wireless charger.</p>"
+          }
+        },
+        {
+          "type": "cf_feature",
+          "settings": {
+            "label": "Play Sound",
+            "description": "<p>Trigger a loud sound directly from your iPhone to find your wallet within range.</p>"
+          }
+        },
+        {
+          "type": "cf_feature",
+          "settings": {
+            "label": "Waterproof",
+            "description": "<p>IP67 rated — protected against rain, spills, and accidental submersion.</p>"
+          }
+        },
+        {
+          "type": "cf_feature",
+          "settings": {
+            "label": "Left-Behind Remind",
+            "description": "<p>Get notified on your iPhone when you leave your wallet behind.</p>"
+          }
+        },
+        {
+          "type": "cf_feature",
+          "settings": {
+            "label": "Lost Mode",
+            "description": "<p>Mark your card as lost and receive an alert when it's detected by the Find My network.</p>"
+          }
+        },
+        {
+          "type": "cf_feature",
+          "settings": {
+            "label": "Privacy Protection",
+            "description": "<p>All location data is end-to-end encrypted. Only you can see where your card is.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

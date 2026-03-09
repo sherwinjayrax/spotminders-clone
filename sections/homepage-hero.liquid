@@ -1,0 +1,319 @@
+<section class="hero-banner" id="hero-banner-{{ section.id }}">
+  <div class="hero-banner__content">
+    <h1 class="hero-banner__heading">
+      <em class="hero-banner__heading--italic">{{ section.settings.heading_italic }}</em>
+      <span class="hero-banner__heading--regular">{{ section.settings.heading_regular }}</span>
+    </h1>
+    <p class="hero-banner__subheading">{{ section.settings.subheading }}</p>
+    <a href="{{ section.settings.button_link }}" class="hero-banner__cta">
+      {{ section.settings.button_label }}
+    </a>
+    <div class="hero-banner__badges">
+      {% if section.settings.badge_1_text != blank %}
+        <div class="hero-banner__badge">
+          <span class="hero-banner__badge-icon hero-banner__badge-icon--shield">
+            {%- render 'icon-shield-check' -%}
+          </span>
+          <span class="hero-banner__badge-text">{{ section.settings.badge_1_text }}</span>
+        </div>
+      {% endif %}
+      {% if section.settings.badge_2_text != blank %}
+        <div class="hero-banner__badge">
+          <span class="hero-banner__badge-icon hero-banner__badge-icon--apple">
+            {%- render 'icon-apple' -%}
+          </span>
+          <span class="hero-banner__badge-text">{{ section.settings.badge_2_text }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ============================================================
+     HERO BANNER — Mobile-first, BEM methodology
+     ============================================================ */
+
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-start;
+    overflow: hidden;
+    justify-content: center;
+    /* Mobile background image */
+    background-image: url('{{ section.settings.bg_image_mobile | image_url }}');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+  }
+
+  /* Content wrapper */
+  .hero-banner__content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 680px;
+    padding: 64px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Heading */
+  .hero-banner__heading {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    align-items: center;
+    line-height: 1.1;
+    font-size: 32px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-banner__heading--italic {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: inherit;
+    color: #ffffff;
+  }
+
+  .hero-banner__heading--regular {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: inherit;
+    color: #ffffff;
+    margin-top: 2px;
+  }
+
+  /* Subheading */
+  .hero-banner__subheading {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #bebebe;
+    line-height: 1.55;
+    text-align: center;
+    max-width: 520px;
+  }
+
+  /* CTA Button */
+  .hero-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 560px;
+    padding: 18px 32px;
+    background-color: #1e3a6e;
+    color: #ffffff;
+    border: 1px solid rgb(255 255 255 / 20%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .hero-banner__cta:hover {
+    background-color: #24478a;
+  }
+
+  /* Badges row */
+  .hero-banner__badges {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-banner__badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-banner__badge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: #ffffff;
+  }
+
+  .hero-banner__badge-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .hero-banner__badge-text {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #bebebe;
+  }
+
+  /* ============================================================
+     Tablet (≥ 640px)
+     ============================================================ */
+  @media screen and (min-width: 640px) {
+    .hero-banner__content {
+      padding: 80px 40px 64px;
+    }
+
+    .hero-banner__badges {
+      flex-direction: row;
+      justify-content: start;
+      gap: 32px;
+    }
+
+    .hero-banner__subheading {
+      text-align: start;
+    }
+  }
+
+  /* ============================================================
+     Desktop (≥ 960px) — Switch to desktop background image
+     ============================================================ */
+  @media screen and (min-width: 960px) {
+    .hero-banner {
+      min-height: 600px;
+      max-height: 780px;
+      align-items: center;
+      justify-content: start;
+      /* Desktop background image */
+      background-image: url('{{ section.settings.bg_image_desktop | image_url }}');
+      background-position: center;
+    }
+
+    .hero-banner__content {
+      padding: 80px 80px 80px;
+      align-items: stretch;
+      gap: 24px;
+      width: fit-content;
+    }
+
+    .hero-banner__cta {
+      width: auto;
+      min-width: 360px;
+    }
+
+    .hero-banner__badges {
+      justify-content: center;
+    }
+
+    .hero-banner__heading {
+      font-size: 44px;
+      align-items: start;
+    }
+  }
+
+  /* ============================================================
+     Large Desktop (≥ 1280px)
+     ============================================================ */
+  @media screen and (min-width: 1280px) {
+    .hero-banner {
+      max-height: 860px;
+    }
+
+    .hero-banner__content {
+      padding: 100px 120px;
+      gap: 28px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "hero-banner-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Mobile Background Image",
+      "info": "Recommended: portrait/square ratio, min 750px wide."
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_desktop",
+      "label": "Desktop Background Image",
+      "info": "Recommended: landscape ratio, min 1920px wide."
+    },
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_italic",
+      "label": "Italic Heading Line",
+      "default": "Never Lose"
+    },
+    {
+      "type": "text",
+      "id": "heading_regular",
+      "label": "Bold Heading Line",
+      "default": "What Matters Again"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Ultra-slim trackers for your essentials. Works with Apple Find My."
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "header",
+      "content": "Trust Badges"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_text",
+      "label": "Badge 1 Text",
+      "default": "100 Day Money Back Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_text",
+      "label": "Badge 2 Text",
+      "default": "Apple MFI Certified"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner"
+    }
+  ]
+}
+{% endschema %}

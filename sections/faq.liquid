@@ -1,0 +1,559 @@
+<section id="faqs" class="faq-section">
+  <div class="faq-container">
+    {% if section.settings.heading %}
+      <h2 class="faq-heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <!-- Category Tabs -->
+    <div class="faq-tabs">
+      <button class="faq-tab active" data-category="all">All</button>
+      {% for block in section.blocks %}
+        {% if block.type == 'category' %}
+          <button class="faq-tab" data-category="{{ block.settings.category_id }}" {{ block.shopify_attributes }}>
+            {{ block.settings.category_name }}
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- FAQ Items -->
+    <div class="faq-list">
+      {% for block in section.blocks %}
+        {% if block.type == 'faq_item' %}
+          <div class="faq-item" data-category="{{ block.settings.category }}" {{ block.shopify_attributes }}>
+            <button class="faq-question" type="button">
+              <span>{{ block.settings.question }}</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                {{ block.settings.answer }}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Support Banner -->
+    {% if section.settings.show_support_banner %}
+      <div class="support-banner">
+        <div class="support-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g clip-path="url(#clip0_14815_1553)">
+            <path d="M14.8584 11.4383V1.71484M15.9967 20.492C18.2824 22.7777 22.8538 25.1434 28.5681 25.1434M6.20694 30.8371L6.20922 28.9491C6.21608 27.1434 5.81379 25.3468 4.86294 23.8086C3.13722 21.0154 1.71094 19.1823 1.71094 13.7148C1.71094 8.63599 3.52122 5.17084 6.84008 3.31484M26.5795 21.0863V19.7034L28.3738 19.6577C28.669 19.6585 28.9599 19.5878 29.2218 19.4516C29.4837 19.3155 29.7088 19.118 29.8778 18.876C31.0549 17.196 26.2572 13.1228 25.9167 10.6748C25.3795 6.82113 23.3955 4.41884 20.6869 3.0817M19.9624 28.0006V30.8371" stroke="#4A4A4A" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M14.8605 20.5725C17.7862 20.5725 19.4319 18.9268 19.4319 16.0011C19.4319 13.0754 17.7862 11.4297 14.8605 11.4297C11.9348 11.4297 10.2891 13.0754 10.2891 16.0011C10.2891 18.9268 11.9348 20.5725 14.8605 20.5725Z" stroke="#4A4A4A" stroke-width="2.28571" stroke-linecap="round" stroke-linejoin="round"></path>
+            </g>
+            <defs>
+            <clipPath id="clip0_14815_1553">
+            <rect width="32" height="32" fill="white"></rect>
+            </clipPath>
+            </defs>
+          </svg>
+        </div>
+        <div class="support-text">
+          <p>{{ section.settings.support_text }}</p>
+          <p>
+            Get personal support at
+            <a href="mailto:{{ section.settings.support_email }}">{{ section.settings.support_email }}</a>
+          </p>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    padding: 60px 30px;
+    background-color: #fff;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .faq-container {
+    max-width: 840px;
+    margin: 0 auto;
+  }
+
+  .faq-heading {
+    font-size: 32px;
+    font-weight: 400;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #000;
+    line-height: 1.2;
+  }
+
+  /* Tabs Styling */
+  .faq-tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .faq-tab {
+    padding: 9px 16px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: inherit;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .faq-tab.active {
+    background: #154577;
+    color: #fff;
+    border-color: #154577;
+  }
+
+  /* FAQ List */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(239, 239, 239, 0.4);
+    padding: 4px 24px;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid #e5e5e5;
+    transition: opacity 0.3s ease, max-height 0.3s ease;
+  }
+
+  .faq-item.hidden {
+    display: none;
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-size: 20px;
+    font-weight: 400;
+    color: #000;
+    transition: color 0.2s ease;
+  }
+
+  .faq-question span:first-child {
+    flex: 1;
+    font-size: 18px;
+    padding-right: 20px;
+  }
+
+  .faq-icon {
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-item.active .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 500px;
+  }
+
+  .faq-answer-content {
+    padding: 0 0 24px 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #555;
+  }
+
+  .faq-answer-content p {
+    margin-bottom: 12px;
+  }
+
+  .faq-answer-content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .faq-answer-content ul,
+  .faq-answer-content ol {
+    margin-left: 20px;
+    margin-bottom: 12px;
+  }
+
+  .faq-answer-content li {
+    margin-bottom: 8px;
+  }
+
+  /* Support Banner */
+  .support-banner {
+    margin-top: 60px;
+    padding: 16px 48px;
+    background: #f0f4f8;
+    border: 1px solid #e7f3ff;
+    border-radius: 6px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .support-icon {
+    flex-shrink: 0;
+  }
+
+  .support-text {
+    flex: 1;
+  }
+
+  .support-text p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #000;
+  }
+
+  .support-text a {
+    color: #000;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .support-text a:hover {
+    color: #1e3a5f;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .faq-heading {
+      font-size: 28px;
+      margin-bottom: 32px;
+    }
+
+    .faq-tabs {
+      gap: 8px;
+    }
+
+    .faq-tab {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .faq-question {
+      font-size: 18px;
+      padding: 20px 0;
+    }
+
+    .faq-icon {
+      font-size: 24px;
+    }
+
+    .support-banner {
+      flex-direction: column;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .faq-section {
+      padding: 40px 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .faq-heading {
+      font-size: 26px;
+    }
+
+    .faq-question {
+      font-size: 16px;
+    }
+
+    .support-text p {
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    const tabs = document.querySelectorAll('.faq-tab');
+    const faqItems = document.querySelectorAll('.faq-item');
+    const faqQuestions = document.querySelectorAll('.faq-question');
+
+    // Tab filtering functionality
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', function () {
+        const category = this.dataset.category;
+
+        // Update active tab
+        tabs.forEach((t) => t.classList.remove('active'));
+        this.classList.add('active');
+
+        // Filter FAQ items
+        faqItems.forEach((item) => {
+          if (category === 'all' || item.dataset.category === category) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+            item.classList.remove('active');
+          }
+        });
+      });
+    });
+
+    // FAQ accordion functionality
+    faqQuestions.forEach((question) => {
+      question.addEventListener('click', function () {
+        const faqItem = this.closest('.faq-item');
+        const isActive = faqItem.classList.contains('active');
+
+        // Close all other FAQs in the current view
+        const visibleFaqItems = document.querySelectorAll('.faq-item:not(.hidden)');
+        visibleFaqItems.forEach((item) => {
+          if (item !== faqItem) {
+            item.classList.remove('active');
+          }
+        });
+
+        // Toggle current FAQ
+        if (isActive) {
+          faqItem.classList.remove('active');
+        } else {
+          faqItem.classList.add('active');
+        }
+      });
+    });
+
+    // Close FAQ when clicking outside
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.faq-item')) {
+        faqItems.forEach((item) => item.classList.remove('active'));
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ Section with Tabs",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_support_banner",
+      "label": "Show Support Banner",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "support_text",
+      "label": "Support Banner Text",
+      "default": "We're here when you need us."
+    },
+    {
+      "type": "text",
+      "id": "support_email",
+      "label": "Support Email",
+      "default": "support@spotminders.com"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "FAQ Category Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_name",
+          "label": "Category Name",
+          "default": "Product & Design"
+        },
+        {
+          "type": "text",
+          "id": "category_id",
+          "label": "Category ID",
+          "default": "product-design",
+          "info": "Use lowercase with hyphens (e.g., product-design, how-it-works)"
+        }
+      ]
+    },
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Category",
+          "options": [
+            {
+              "value": "product-design",
+              "label": "Product & Design"
+            },
+            {
+              "value": "how-it-works",
+              "label": "How It Works"
+            },
+            {
+              "value": "compatibility-power",
+              "label": "Compatibility & Power"
+            },
+            {
+              "value": "support-help",
+              "label": "Support & Help"
+            }
+          ],
+          "default": "product-design",
+          "info": "Assign this FAQ to a category"
+        },
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "How slim is the design of the Card?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>The card is designed to be ultra-slim, measuring just 1.8mm thick - about the same thickness as two credit cards.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ with Tabs",
+      "blocks": [
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Product & Design",
+            "category_id": "product-design"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "How It Works",
+            "category_id": "how-it-works"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Compatibility & Power",
+            "category_id": "compatibility-power"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "category_name": "Support & Help",
+            "category_id": "support-help"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "product-design",
+            "question": "How slim is the design of the Card?",
+            "answer": "<p>The Spotminders Tracking Card measures just 1.8mm thick (0.06 inches) - about the same thickness as two credit cards stacked together. It's designed to fit seamlessly into any wallet without adding bulk.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "product-design",
+            "question": "Is the Card waterproof?",
+            "answer": "<p>Yes, the Spotminders Tracking Card has an IP67 water resistance rating, which means it can withstand submersion in water up to 1 meter deep for up to 30 minutes. It's protected against rain, spills, and accidental drops in water.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "how-it-works",
+            "question": "How does the Spotminders Tracking Card work?",
+            "answer": "<p>The card uses Apple's Find My network to help you locate your wallet. It connects via Bluetooth to nearby Apple devices, which anonymously relay its location to you through the Find My app. You can see its location on a map, play a sound, or get directions to it.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "how-it-works",
+            "question": "How to set the Card up?",
+            "answer": "<p>Setting up is simple:<br>1. Open the Find My app on your iPhone or iPad<br>2. Tap the '+' button and select 'Add Item'<br>3. Pull the activation tab on your card<br>4. Follow the on-screen instructions to name your card<br>The entire process takes less than 2 minutes!</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "how-it-works",
+            "question": "Can I track multiple items with the Tracking Card?",
+            "answer": "<p>Each Spotminders card can track one item (like your wallet). However, you can add multiple cards to your Find My account - one for each item you want to track. There's no limit to how many cards you can use.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "compatibility-power",
+            "question": "Is the Card compatible with non-Apple devices?",
+            "answer": "<p>The Spotminders Tracking Card is specifically designed to work with Apple's Find My network, so it requires an iPhone, iPad, or Mac to set up and track. It's not compatible with Android devices at this time.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "compatibility-power",
+            "question": "Are there any monthly fees?",
+            "answer": "<p>No! There are absolutely no subscription fees, monthly charges, or hidden costs. Once you purchase the card, you can use it indefinitely without any additional payments.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "compatibility-power",
+            "question": "Does the Card require charging?",
+            "answer": "<p>Yes, the card has a rechargeable battery that lasts up to 5 months on a single charge. It comes with a USB charging cable, and a full charge takes about 2 hours. The Find My app will notify you when the battery is running low.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "compatibility-power",
+            "question": "Does the tracking card work with RFID-blocking wallets?",
+            "answer": "<p>Yes! The Spotminders card uses Bluetooth technology, not RFID, so it works perfectly even in RFID-blocking wallets. The Bluetooth signal can pass through the wallet material without any issues.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "category": "support-help",
+            "question": "How can I contact customer support for assistance?",
+            "answer": "<p>Our support team is here to help! You can reach us via:<br>• Email: support@spotminders.com<br>• Live chat on our website (9am-5pm EST)<br>• Phone: 1-800-SPOT-HELP<br>We typically respond to emails within 24 hours, and live chat inquiries immediately during business hours.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

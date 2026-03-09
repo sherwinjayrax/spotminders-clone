@@ -1,0 +1,585 @@
+<section class="collections-page">
+  <h1 class="collections-page__title inter-semibold">{{ 'collections.title' | t }}</h1>
+
+  <div class="best-sellers">
+    <div class="best-sellers__top">
+      <!-- Label col -->
+      <div class="best-sellers__label-col">
+        <h2 class="best-sellers__label inter-semibold">{{ section.settings.label }}</h2>
+        <a href="{{ section.settings.view_link }}" class="best-sellers__view-btn">
+          {{ section.settings.view_label }}
+        </a>
+      </div>
+
+      <!-- MOBILE ONLY: Horizontal snap carousel -->
+      <div class="best-sellers__carousel-wrap">
+        <div class="best-sellers__carousel" id="bs-carousel-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'featured_product' -%}
+              <a href="{{ block.settings.product_link }}" class="best-sellers__slide" {{ block.shopify_attributes }}>
+                <div class="best-sellers__slide-img-wrap">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      class="best-sellers__slide-img"
+                      src="{{ block.settings.image | image_url: width: 800 }}"
+                      alt="{{ block.settings.product_title | escape }}"
+                      loading="lazy"
+                      width="800"
+                      height="600"
+                    >
+                  {%- endif -%}
+                </div>
+                <span class="best-sellers__product-title">{{ block.settings.product_title }}</span>
+                <span class="best-sellers__product-price">{{ block.settings.product_price }}</span>
+              </a>
+            {%- elsif block.type == 'product_card' -%}
+              <a href="{{ block.settings.product_link }}" class="best-sellers__slide" {{ block.shopify_attributes }}>
+                <div class="best-sellers__slide-img-wrap">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      class="best-sellers__slide-img"
+                      src="{{ block.settings.image | image_url: width: 800 }}"
+                      alt="{{ block.settings.product_title | escape }}"
+                      loading="lazy"
+                      width="800"
+                      height="600"
+                    >
+                  {%- endif -%}
+                </div>
+                <span class="best-sellers__product-title">{{ block.settings.product_title }}</span>
+                <span class="best-sellers__product-price">{{ block.settings.product_price }}</span>
+              </a>
+            {% endif %}
+          {%- endfor -%}
+        </div>
+
+        <!-- Dot indicators — one per slide (all block types) -->
+        <div class="best-sellers__dots" id="bs-dots-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            <span class="best-sellers__dot{% if forloop.first %} best-sellers__dot--active{% endif %}"></span>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <!-- TABLET+ ONLY: Individual product images in a grid + labels below -->
+      <div class="best-sellers__featured-col">
+        <div class="best-sellers__featured-img-wrap">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'featured_product' -%}
+              <a
+                href="{{ block.settings.product_link }}"
+                class="best-sellers__featured-item"
+                {{ block.shopify_attributes }}
+              >
+                <div class="best-sellers__featured-item-img-wrap">
+                  {%- if block.settings.image != blank -%}
+                    <img
+                      class="best-sellers__featured-item-img"
+                      src="{{ block.settings.image | image_url: width: 800 }}"
+                      alt="{{ block.settings.product_title | escape }}"
+                      loading="lazy"
+                      width="800"
+                      height="600"
+                    >
+                  {%- endif -%}
+                </div>
+                <span class="best-sellers__product-title">{{ block.settings.product_title }}</span>
+                <span class="best-sellers__product-price">{{ block.settings.product_price }}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+
+    <!-- Square product cards (bottom row) -->
+    <div class="best-sellers__cards">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'product_card' -%}
+          <a href="{{ block.settings.product_link }}" class="best-sellers__card" {{ block.shopify_attributes }}>
+            <div class="best-sellers__card-img-wrap">
+              {%- if block.settings.image != blank -%}
+                <img
+                  class="best-sellers__card-img"
+                  src="{{ block.settings.image | image_url: width: 600 }}"
+                  alt="{{ block.settings.product_title | escape }}"
+                  loading="lazy"
+                  width="600"
+                  height="600"
+                >
+              {%- endif -%}
+            </div>
+            <span class="best-sellers__product-title">{{ block.settings.product_title }}</span>
+            <span class="best-sellers__product-price">{{ block.settings.product_price }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .collections-page {
+    padding: 16px 0 64px 0;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .collections-page__title {
+    font-size: 19px;
+    color: #000;
+    text-align: center;
+    margin: 32px 16px 40px;
+  }
+
+  .best-sellers {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .best-sellers__top {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-left: 16px;
+  }
+
+  /* ── Label col ───────────────────────────────────────── */
+  .best-sellers__label-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 40px;
+  }
+
+  .best-sellers__label {
+    font-size: 23px;
+    color: #000;
+    line-height: 1.2;
+  }
+
+  .best-sellers__view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: transparent;
+    color: #000;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.125em;
+    text-transform: uppercase;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  /* ── Mobile Carousel ─────────────────────────────────── */
+  .best-sellers__carousel-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .best-sellers__carousel {
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .best-sellers__carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .best-sellers__slide {
+    flex: 0 0 80vw;
+    max-width: 340px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .best-sellers__slide-img-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #f0f0f0;
+  }
+
+  .best-sellers__slide-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .best-sellers__dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+    gap: 6px;
+  }
+
+  .best-sellers__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #cccccc;
+    transition: background 0.2s ease;
+    cursor: pointer;
+  }
+
+  .best-sellers__dot--active {
+    background: #111111;
+  }
+
+  /* Hide desktop featured col on mobile */
+  .best-sellers__featured-col {
+    display: none;
+  }
+
+  /* ── Shared text ─────────────────────────────────────── */
+  .best-sellers__product-title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #111111;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .best-sellers__product-price {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #555555;
+    text-align: center;
+  }
+
+  /* ── Square cards ────────────────────────────────────── */
+  .best-sellers__cards {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .best-sellers__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .best-sellers__card-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #f0f0f0;
+  }
+
+  .best-sellers__card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ============================================================
+     TABLET — 768px
+     ============================================================ */
+  @media screen and (min-width: 768px) {
+    .collections-page {
+      padding: 32px 0 80px 0;
+    }
+
+    .collections-page__title {
+      font-size: 21px;
+    }
+
+    .best-sellers__top {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      align-items: start;
+      gap: 32px;
+      padding-left: 24px;
+    }
+
+    .best-sellers__label-col {
+      padding-top: 160px;
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .best-sellers__label {
+      font-size: 25px;
+    }
+
+    .best-sellers__carousel-wrap {
+      display: none;
+    }
+
+    /* Show featured col — individual product images side by side */
+    .best-sellers__featured-col {
+      display: flex;
+      justify-content: end;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Image wrap: grid of individual product images */
+    .best-sellers__featured-img-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .best-sellers__featured-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .best-sellers__featured-item-img-wrap {
+      width: 100%;
+      height: 100%;
+    }
+
+    .best-sellers__featured-item-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .best-sellers__featured-products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .best-sellers__featured-product {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      padding: 12px 0;
+    }
+
+    .best-sellers__cards {
+      display: grid;
+      gap: 16px;
+      padding: 0 24px;
+      width: 100%;
+    }
+  }
+
+  /* ============================================================
+     DESKTOP — 1024px
+     ============================================================ */
+  @media screen and (min-width: 1024px) {
+    .best-sellers__top {
+      grid-template-columns: 320px 1fr;
+      gap: 48px;
+      padding-left: 40px;
+    }
+
+    .collections-page__title {
+      font-size: 24px;
+    }
+
+    .best-sellers__label-col {
+      padding-top: 190px;
+    }
+
+    .best-sellers__label {
+      font-size: 27px;
+    }
+
+    .best-sellers__cards {
+      gap: 20px;
+      padding: 0 40px;
+      width: 50%;
+    }
+
+    .best-sellers__product-title {
+      font-size: 1rem;
+    }
+
+    .best-sellers__featured-img-wrap {
+      width: 70%;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var carousel = document.getElementById('bs-carousel-{{ section.id }}');
+    var dotsWrap = document.getElementById('bs-dots-{{ section.id }}');
+    if (!carousel || !dotsWrap) return;
+
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll('.best-sellers__slide'));
+    var dots = Array.prototype.slice.call(dotsWrap.querySelectorAll('.best-sellers__dot'));
+
+    if (!slides.length || !dots.length) return;
+
+    // Use IntersectionObserver for reliable active slide detection
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var index = slides.indexOf(entry.target);
+            if (index === -1) return;
+            dots.forEach(function (dot, i) {
+              dot.classList.toggle('best-sellers__dot--active', i === index);
+            });
+          }
+        });
+      },
+      {
+        root: carousel,
+        threshold: 0.5, // slide must be 50% visible to be considered active
+      }
+    );
+
+    slides.forEach(function (slide) {
+      observer.observe(slide);
+    });
+
+    // Dot click: scroll to the corresponding slide
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        if (!slides[i]) return;
+        carousel.scrollTo({
+          left: slides[i].offsetLeft - carousel.offsetLeft,
+          behavior: 'smooth',
+        });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product Collections",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Label & Button"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Best sellers"
+    },
+    {
+      "type": "text",
+      "id": "view_label",
+      "label": "Button Label",
+      "default": "VIEW COLLECTION"
+    },
+    {
+      "type": "url",
+      "id": "view_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "featured_product",
+      "name": "Featured Product",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image",
+          "info": "Used in the mobile carousel and tablet/desktop grid."
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product Title",
+          "default": "Product Name"
+        },
+        {
+          "type": "text",
+          "id": "product_price",
+          "label": "Price",
+          "default": "$00.00"
+        },
+        {
+          "type": "url",
+          "id": "product_link",
+          "label": "Product Link"
+        }
+      ]
+    },
+    {
+      "type": "product_card",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "product_title",
+          "label": "Product Title",
+          "default": "Product Name"
+        },
+        {
+          "type": "text",
+          "id": "product_price",
+          "label": "Price",
+          "default": "$00.00"
+        },
+        {
+          "type": "url",
+          "id": "product_link",
+          "label": "Product Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Collections",
+      "blocks": [
+        {
+          "type": "featured_product",
+          "settings": { "product_title": "Trackable Passport Cover", "product_price": "$64.00" }
+        },
+        {
+          "type": "featured_product",
+          "settings": { "product_title": "SmartTag", "product_price": "$29.00" }
+        },
+        {
+          "type": "product_card",
+          "settings": { "product_title": "Magnetic Wireless charger", "product_price": "$58.00" }
+        },
+        {
+          "type": "product_card",
+          "settings": { "product_title": "Smart Lock", "product_price": "$44.00" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

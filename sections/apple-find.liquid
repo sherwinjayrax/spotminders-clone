@@ -1,0 +1,372 @@
+<div class="apple-hero-section">
+  <div class="apple-hero-container">
+    <div class="hero-content">
+      <div class="hero-text-content">
+        <h1 class="hero-title">{{ section.settings.title }}</h1>
+        <p class="hero-subtitle">{{ section.settings.subtitle }}</p>
+
+        {% if section.settings.badge_image %}
+          <div class="apple-badge">
+            <img
+              src="{{ section.settings.badge_image | image_url }}"
+              alt="Works with Apple Find My"
+              width="{{ section.settings.badge_image.width }}"
+              height="{{ section.settings.badge_image.height }}"
+              loading="lazy"
+            >
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="hero-image-content">
+        {% if section.settings.product_image %}
+          <img
+            src="{{ section.settings.product_image | image_url: width: 1200 }}"
+            srcset="
+              {{ section.settings.product_image | image_url: width: 600 }} 600w,
+              {{ section.settings.product_image | image_url: width: 900 }} 900w,
+              {{ section.settings.product_image | image_url: width: 1200 }} 1200w
+            "
+            sizes="(max-width: 768px) 90vw, 50vw"
+            alt="{{ section.settings.title }}"
+            width="{{ section.settings.product_image.width }}"
+            height="{{ section.settings.product_image.height }}"
+            class="product-card-image"
+            loading="lazy"
+          >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Infinite Marquee Slider -->
+  <div class="marquee-wrapper">
+    <div class="marquee">
+      <div class="marquee-content">
+        {% for block in section.blocks %}
+          <span class="marquee-item">{{ block.settings.text }}</span>
+        {% endfor %}
+      </div>
+      <!-- Duplicate for seamless loop -->
+      <div class="marquee-content" aria-hidden="true">
+        {% for block in section.blocks %}
+          <span class="marquee-item">{{ block.settings.text }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+    #shopify-section-template--20846046150756__apple_find_yHYDCf {
+        display: block;
+    }
+  .apple-hero-section {
+    width: 100%;
+    min-height: 200px;
+    background-color: #1a1a1a;
+    background-image: {{ section.settings.background_image | image_url: width: 2000 | prepend: 'url(' | append: ')' }};
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .apple-hero-container {
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 40px 60px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .hero-text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .hero-title {
+    font-size: 36px;
+    font-weight: 500;
+    color: #C5E1FF;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+    color: #a0a0a0;
+    line-height: 1.2;
+    margin: 0;
+    max-width: 300px;
+  }
+
+
+  .apple-badge img {
+    height: 32px;
+    width: auto;
+    display: block;
+  }
+
+  .hero-image-content {
+    display: flex;
+    justify-content: end;
+  }
+
+  .product-card-image {
+    width: 100%;
+    max-width: 325px;
+    height: auto;
+    filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.5));
+    transform: perspective(1000px) rotateY(-5deg);
+  }
+
+  /* Marquee Styles */
+  .marquee-wrapper {
+    width: 100%;
+    background: #00000050;
+    padding: 20px 0;
+    overflow: hidden;
+  }
+
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: 0;
+  }
+
+  .marquee-content {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    gap: 80px;
+    min-width: 100%;
+    animation: scroll 15s linear infinite;
+  }
+
+  .marquee-item {
+    font-size: 18px;
+    color: #ffffff;
+    white-space: nowrap;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  @keyframes scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Pause animation on hover */
+  .marquee:hover .marquee-content {
+    animation-play-state: paused;
+  }
+
+  /* Responsive Design */
+  @media screen and (max-width: 1024px) {
+    .hero-title {
+      font-size: 32px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+    }
+
+    .hero-content {
+      gap: 40px;
+    }
+
+    .product-card-image {
+      max-width: 325px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .apple-hero-section {
+      min-height: auto;
+    }
+
+    .apple-hero-container {
+      padding: 60px 20px 40px;
+    }
+
+    .hero-content {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .hero-text-content {
+      text-align: center;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 30px;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      max-width: 100%;
+    }
+
+    .hero-image-content {
+        justify-content: center;
+    }
+
+    .apple-badge {
+      margin: 0 auto;
+    }
+
+    .product-card-image {
+      max-width: 325px;
+      transform: perspective(1000px) rotateY(0deg);
+    }
+
+    .marquee-item {
+      font-size: 16px;
+    }
+
+    .marquee-content {
+      gap: 60px;
+      animation: scroll 25s linear infinite;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .apple-hero-container {
+      padding: 40px 15px 30px;
+    }
+
+    .hero-title {
+      font-size: 30px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+    }
+
+    .apple-badge img {
+      height: 28px;
+    }
+
+    .product-card-image {
+      max-width: 255px;
+    }
+
+    .marquee-item {
+      font-size: 14px;
+    }
+
+    .marquee-content {
+      gap: 40px;
+    }
+
+    .marquee-wrapper {
+      padding: 15px 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Apple Find My Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Gradient Image",
+      "info": "Upload your gradient texture background"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Hero Title",
+      "default": "2.3 Billion Apple Devices Help Find Your Stuff"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Hero Subtitle",
+      "default": "Easily track your stuff with Apple Find My. Nothing else to install."
+    },
+    {
+      "type": "image_picker",
+      "id": "badge_image",
+      "label": "Apple Find My Badge",
+      "info": "Upload the 'Works with Apple Find My' badge"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product Card Image",
+      "info": "Upload the Spotminders card image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "marquee_text",
+      "name": "Marquee Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "One-Time Purchase. No Monthly Fees."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Apple Find My Hero",
+      "blocks": [
+        {
+          "type": "marquee_text",
+          "settings": {
+            "text": "One-Time Purchase. No Monthly Fees."
+          }
+        },
+        {
+          "type": "marquee_text",
+          "settings": {
+            "text": "Approved By Apple."
+          }
+        },
+        {
+          "type": "marquee_text",
+          "settings": {
+            "text": "One-Time Purchase. No Monthly Fees."
+          }
+        },
+        {
+          "type": "marquee_text",
+          "settings": {
+            "text": "Approved By Apple."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

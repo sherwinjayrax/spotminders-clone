@@ -1,0 +1,518 @@
+{% comment %}
+  Featured Bundles Section
+  - Fully manual blocks: image, title, description, compare price, sale price, link
+  - Mobile: horizontal list rows (image + text + chevron)
+  - Tablet (768px): 3-column card grid
+  - Desktop (1024px): 4-column card grid
+  - Mobile-first CSS, BEM methodology
+{% endcomment %}
+
+<section class="bundle-grid" id="bundle-grid-{{ section.id }}">
+  <div class="bundle-grid__inner">
+    <!-- Header -->
+    <div class="bundle-grid__header">
+      <div class="bundle-grid__header-text">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="bundle-grid__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="bundle-grid__title">{{ section.settings.title }}</h2>
+      </div>
+      <a href="{{ section.settings.button_link }}" class="bundle-grid__cta bundle-grid__cta--header">
+        {{ section.settings.button_label }}
+      </a>
+    </div>
+
+    <!-- Product List -->
+    <ul class="bundle-grid__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="bundle-grid__item" {{ block.shopify_attributes }}>
+          <a
+            href="{{ block.settings.link }}"
+            class="bundle-grid__card"
+            aria-label="{{ block.settings.title | escape }}"
+          >
+            <!-- Image -->
+            <div class="bundle-grid__img-wrap">
+              {%- if block.settings.image != blank -%}
+                <img
+                  class="bundle-grid__img"
+                  src="{{ block.settings.image | image_url: width: 600, crop: 'center' }}"
+                  alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                  loading="lazy"
+                  width="600"
+                  height="600"
+                >
+              {%- else -%}
+                <div class="bundle-grid__img bundle-grid__img--placeholder">
+                  {{ 'product-1' | placeholder_svg_tag: 'bundle-grid__placeholder-svg' }}
+                </div>
+              {%- endif -%}
+            </div>
+
+            <!-- Info -->
+            <div class="bundle-grid__info">
+              {%- if block.settings.title != blank -%}
+                <h3 class="bundle-grid__product-title inter-medium">{{ block.settings.title }}</h3>
+              {%- endif -%}
+              {%- if block.settings.description != blank -%}
+                <p class="bundle-grid__description">{{ block.settings.description | truncate: 90 }}</p>
+              {%- endif -%}
+              <div class="bundle-grid__pricing">
+                {%- if block.settings.compare_price != blank -%}
+                  <s class="bundle-grid__price bundle-grid__price--compare">{{ block.settings.compare_price }}</s>
+                {%- endif -%}
+                {%- if block.settings.sale_price != blank -%}
+                  <span class="bundle-grid__price bundle-grid__price--sale inter-medium">
+                    {{- block.settings.sale_price -}}
+                  </span>
+                {%- endif -%}
+              </div>
+            </div>
+
+            <!-- Chevron (mobile only) -->
+            <span class="bundle-grid__chevron" aria-hidden="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </span>
+          </a>
+        </li>
+      {%- else -%}
+        <li class="bundle-grid__empty">Add blocks in the theme editor to get started.</li>
+      {%- endfor -%}
+    </ul>
+
+    <!-- CTA bottom (mobile only) -->
+    <div class="bundle-grid__footer">
+      <a href="{{ section.settings.button_link }}" class="bundle-grid__cta bundle-grid__cta--footer">
+        {{ section.settings.button_label }}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ============================================================
+     BUNDLE GRID — Mobile-first | BEM | Breakpoints: 768px, 1024px
+     ============================================================ */
+
+  .bundle-grid {
+    padding: 40px 16px 48px;
+  }
+
+  .bundle-grid__inner {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .bundle-grid__item {
+    display: flex;
+  }
+
+  /* ── Header ─────────────────────────────────────────── */
+  .bundle-grid__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    margin-bottom: 28px;
+  }
+
+  .bundle-grid__header-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .bundle-grid__eyebrow {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: #1e3a6e;
+    line-height: 1.4;
+  }
+
+  .bundle-grid__title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 400;
+    color: #111111;
+    line-height: 1.2;
+  }
+
+  /* Header CTA — hidden on mobile */
+  .bundle-grid__header > .bundle-grid__cta--header {
+    display: none;
+  }
+
+  /* ── List ────────────────────────────────────────────── */
+  .bundle-grid__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .bundle-grid__empty {
+    font-size: 0.9rem;
+    color: #888888;
+    padding: 24px 0;
+  }
+
+  /* ── Card ────────────────────────────────────────────── */
+  .bundle-grid__card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    padding: 8px;
+    text-decoration: none;
+    color: inherit;
+    width: 100%;
+  }
+
+  /* ── Image ───────────────────────────────────────────── */
+  .bundle-grid__img-wrap {
+    flex-shrink: 0;
+    width: 110px;
+    height: 90px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ececec;
+  }
+
+  .bundle-grid__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .bundle-grid__img--placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0e0e0;
+  }
+
+  .bundle-grid__placeholder-svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.4;
+  }
+
+  /* ── Info ────────────────────────────────────────────── */
+  .bundle-grid__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .bundle-grid__product-title {
+    margin: 0;
+    font-size: 0.975rem;
+    color: #111111;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bundle-grid__description {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #888888;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .bundle-grid__pricing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .bundle-grid__price {
+    font-size: 0.95rem;
+  }
+
+  .bundle-grid__price--compare {
+    font-weight: 400;
+    color: #aaaaaa;
+    text-decoration: line-through;
+  }
+
+  .bundle-grid__price--sale {
+    font-weight: 700;
+    color: #1e3a6e;
+  }
+
+  /* ── Chevron (mobile only) ───────────────────────────── */
+  .bundle-grid__chevron {
+    flex-shrink: 0;
+    color: #cccccc;
+    display: flex;
+    align-items: center;
+  }
+
+  /* ── Footer CTA (mobile only) ────────────────────────── */
+  .bundle-grid__footer {
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Shared CTA styles */
+  .bundle-grid__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px;
+    background-color: #1e3a6e;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .bundle-grid__cta:hover {
+    opacity: 80%;
+  }
+
+  .bundle-grid__cta--footer {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* ============================================================
+     TABLET — 768px: 3-column card grid
+     ============================================================ */
+  @media screen and (min-width: 768px) {
+    .bundle-grid {
+      padding: 48px 24px 56px;
+    }
+
+    .bundle-grid__header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .bundle-grid__header > .bundle-grid__cta--header {
+      display: inline-flex;
+      padding: 14px 40px;
+    }
+
+    .bundle-grid__cta {
+      display: inline-flex;
+    }
+
+    .bundle-grid__cta--header {
+      display: inline-flex;
+    }
+
+    .bundle-grid__footer {
+      display: none;
+    }
+
+    .bundle-grid__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .bundle-grid__card {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0 0 20px;
+      gap: 0;
+    }
+
+    .bundle-grid__title {
+      font-size: 28px;
+    }
+
+    .bundle-grid__img-wrap {
+      width: 100%;
+      height: 220px;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .bundle-grid__info {
+      padding: 16px 16px 0;
+      gap: 6px;
+    }
+
+    .bundle-grid__product-title {
+      font-size: 1.05rem;
+      white-space: normal;
+    }
+
+    .bundle-grid__description {
+      -webkit-line-clamp: 2;
+    }
+
+    .bundle-grid__chevron {
+      display: none;
+    }
+  }
+
+  /* ============================================================
+     DESKTOP — 1024px: 4-column card grid
+     ============================================================ */
+  @media screen and (min-width: 1024px) {
+    .bundle-grid {
+      padding: 56px 40px 64px;
+    }
+
+    .bundle-grid__list {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .bundle-grid__img-wrap {
+      height: 230px;
+    }
+
+    .bundle-grid__title {
+      font-size: 32px;
+    }
+
+    .bundle-grid__product-title {
+      font-size: 1rem;
+    }
+
+    .bundle-grid__description {
+      font-size: 0.85rem;
+    }
+
+    .bundle-grid__cta--header {
+      padding: 16px 36px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Featured Bundles",
+  "tag": "section",
+  "class": "bundle-grid-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Ending soon. Don't miss it."
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Winter Sale Bundles"
+    },
+    {
+      "type": "header",
+      "content": "Shop All Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Shop All"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "bundle_card",
+      "name": "Bundle Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Bundle Name"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Short description of what's included in this bundle."
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "Original Price",
+          "info": "e.g. $264.00 — leave blank to hide",
+          "default": "$264.00"
+        },
+        {
+          "type": "text",
+          "id": "sale_price",
+          "label": "Sale Price",
+          "info": "e.g. $159.00",
+          "default": "$159.00"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "URL to the product or collection page"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Bundles",
+      "category": "Collection",
+      "blocks": [
+        { "type": "bundle_card" },
+        { "type": "bundle_card" },
+        { "type": "bundle_card" },
+        { "type": "bundle_card" },
+        { "type": "bundle_card" }
+      ]
+    }
+  ]
+}
+{% endschema %}

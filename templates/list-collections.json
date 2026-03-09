@@ -1,0 +1,132 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "collections",
+      "blocks": {
+        "featured_product_C4FAmk": {
+          "type": "featured_product",
+          "settings": {
+            "image": "shopify://shop_images/trackable-passport.webp",
+            "product_title": "Trackable Passport Cover",
+            "product_price": "$64.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        },
+        "featured_product_qwej8D": {
+          "type": "featured_product",
+          "settings": {
+            "image": "shopify://shop_images/smarttag.webp",
+            "product_title": "SmartTag",
+            "product_price": "$29.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        },
+        "product_card_GhgfBw": {
+          "type": "product_card",
+          "settings": {
+            "image": "shopify://shop_images/magnetic-charger.webp",
+            "product_title": "Magnetic Wireless charger",
+            "product_price": "$58.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        },
+        "product_card_FzDbrB": {
+          "type": "product_card",
+          "settings": {
+            "image": "shopify://shop_images/smartlock.webp",
+            "product_title": "Smart Lock",
+            "product_price": "$44.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        }
+      },
+      "block_order": [
+        "featured_product_C4FAmk",
+        "featured_product_qwej8D",
+        "product_card_GhgfBw",
+        "product_card_FzDbrB"
+      ],
+      "settings": {
+        "label": "Best sellers",
+        "view_label": "VIEW COLLECTION",
+        "view_link": ""
+      }
+    },
+    "best_selling_products_bdGARp": {
+      "type": "best-selling-products",
+      "blocks": {
+        "bsp_featured_Ah7hpa": {
+          "type": "bsp_featured",
+          "settings": {
+            "image": "shopify://shop_images/slider-img-1.webp",
+            "product_title": "SPOTMINDERS. Tracking Card",
+            "product_price": "$44.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        },
+        "bsp_featured_GDX3z7": {
+          "type": "bsp_featured",
+          "settings": {
+            "image": "shopify://shop_images/spotminders-pro.webp",
+            "product_title": "SPOTMINDERS. Tracking Card PRO",
+            "product_price": "$54.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        },
+        "bsp_card_4fRAVY": {
+          "type": "bsp_card",
+          "settings": {
+            "image": "shopify://shop_images/trackable-passport.webp",
+            "product_title": "Trackable Passport Cover",
+            "product_price": "$64.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        },
+        "bsp_card_3BbtRw": {
+          "type": "bsp_card",
+          "settings": {
+            "image": "shopify://shop_images/smarttag.webp",
+            "product_title": "SmartTag",
+            "product_price": "$29.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        },
+        "bsp_card_Q9VDTW": {
+          "type": "bsp_card",
+          "settings": {
+            "image": "shopify://shop_images/smartlock.webp",
+            "product_title": "Smart Lock",
+            "product_price": "$44.00",
+            "product_link": "shopify://products/spotminders-tracking-card"
+          }
+        }
+      },
+      "block_order": [
+        "bsp_featured_Ah7hpa",
+        "bsp_featured_GDX3z7",
+        "bsp_card_4fRAVY",
+        "bsp_card_3BbtRw",
+        "bsp_card_Q9VDTW"
+      ],
+      "name": "Best Selling Products",
+      "settings": {
+        "label": "Best Selling Products",
+        "view_label": "VIEW COLLECTION",
+        "view_link": ""
+      }
+    }
+  },
+  "order": [
+    "main",
+    "best_selling_products_bdGARp"
+  ]
+}

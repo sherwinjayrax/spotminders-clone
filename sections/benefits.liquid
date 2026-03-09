@@ -1,0 +1,305 @@
+<section id="top-benefits" class="benefits-section">
+  <div class="benefits-container">
+    <div class="benefits-header">
+      <h2 class="benefits-title">{{ section.settings.title }}</h2>
+      <p class="benefits-subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="benefits-grid">
+      {% for block in section.blocks %}
+        <div class="benefit-card" {{ block.shopify_attributes }}>
+          <div class="benefit-content">
+            <div class="benefit-text-wrapper">
+              <p class="inter-semibold benefit-label">{{ block.settings.label }}</p>
+              <span class="inter-semibold benefit-heading">{{ block.settings.heading }}</span>
+              <p class="benefit-description">{{ block.settings.description }}</p>
+            </div>
+          </div>
+          {% if block.settings.image %}
+            <div class="benefit-image">
+              <img
+                src="{{ block.settings.image | image_url: width: 800 }}"
+                srcset="
+                  {{ block.settings.image | image_url: width: 400 }} 400w,
+                  {{ block.settings.image | image_url: width: 600 }} 600w,
+                  {{ block.settings.image | image_url: width: 800 }} 800w
+                "
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                alt="{{ block.settings.heading }}"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .benefits-section {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-block: 60px;
+    background-color: #ffffff;
+  }
+
+  .benefits-container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .benefits-header {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .benefits-title {
+    font-size: 32px;
+    font-weight: 400;
+    color: #000000;
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+  }
+
+  .benefits-subtitle {
+    font-size: 1rem;
+    color: #333333;
+    max-width: 450px;
+    margin: 0 auto;
+    line-height: 1.2;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .benefit-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #f5f5f5;
+    height: 550px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .benefit-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.59);
+    backdrop-filter: blur(32px);
+    border-radius: 16px;
+    margin: 20px;
+  }
+
+  .benefit-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .benefit-label {
+    font-size: 16px;
+    color: #2563eb;
+    margin: 0;
+    text-transform: capitalize;
+  }
+
+  .benefit-heading {
+    font-size: 22px;
+    color: #000000;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .benefit-description {
+    font-size: 15px;
+    color: #333333;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .benefit-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .benefit-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Responsive Design */
+  @media screen and (max-width: 1024px) {
+    .benefits-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      padding-inline: 20px;
+    }
+
+    .benefits-title {
+      font-size: 28px;
+    }
+
+    .benefit-card {
+      height: 500px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .benefits-section {
+      padding: 40px 15px;
+    }
+
+    .benefits-header {
+      margin-bottom: 35px;
+    }
+
+    .benefits-title {
+      font-size: 26px;
+    }
+
+    .benefits-subtitle {
+      font-size: 16px;
+    }
+
+    .benefits-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .benefit-card {
+      height: 450px;
+    }
+
+    .benefit-content {
+      padding: 25px;
+      margin: 15px;
+    }
+
+    .benefit-heading {
+      font-size: 18px;
+    }
+
+    .benefit-description {
+      font-size: 14px;
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    .benefits-title {
+      font-size: 26px;
+    }
+
+    .benefit-card {
+      height: 400px;
+    }
+
+    .benefit-content {
+      padding: 20px;
+      margin: 12px;
+    }
+
+    .benefit-label {
+      font-size: 14px;
+    }
+
+    .benefit-heading {
+      font-size: 18px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Benefits Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Top Benefits of Spotminders"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "Each product is designed to give you peace of mind, from smarter tracking to seamless portability."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Benefit Label",
+          "default": "Fits Anywhere"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Benefit Heading",
+          "default": "Tracks Everywhere"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Benefit Description",
+          "default": "This super-slim rechargeable tracker card slides effortlessly into a smart wallet or cardholder, keeping your valuables safe."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefits Grid",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "label": "Fits Anywhere",
+            "heading": "Tracks Everywhere",
+            "description": "This super-slim rechargeable tracker card slides effortlessly into a smart wallet or cardholder, keeping your valuables safe."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "label": "Peace Of Mind",
+            "heading": "1 Charge Lasts 5 Months",
+            "description": "Qi and MagSafe Compatible, simply charging with wireless technology. A quick 2-hour charge powers the card for up to 5 months. Designed for long-term convenience."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "label": "Track From Anywhere",
+            "heading": "Track It On The Map",
+            "description": "No matter where you are, at home or halfway across the world — the Tracking Card shows you exactly where your item is, right on the map with Apple Find My."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

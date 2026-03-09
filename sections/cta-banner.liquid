@@ -1,0 +1,331 @@
+<section class="cta-banner" id="cta-banner-{{ section.id }}">
+  <div
+    class="cta-banner__bg"
+    style="background-image: url('{{ section.settings.bg_image | image_url }}');"
+  ></div>
+
+  <div class="cta-banner__inner">
+    <!-- Left: Card Image -->
+    <div class="cta-banner__visual">
+      {%- if section.settings.card_image != blank -%}
+        <img
+          class="cta-banner__card-img"
+          src="{{ section.settings.card_image | image_url }}"
+          width="{{ section.settings.card_image.width }}"
+          height="{{ section.settings.card_image.height }}"
+          alt="{{ section.settings.card_image.alt | escape }}"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </div>
+
+    <!-- Right: Content -->
+    <div class="cta-banner__content">
+      <!-- Badge pills -->
+      <div class="cta-banner__badges">
+        {%- if section.settings.badge_1 != blank -%}
+          <div class="cta-banner__badge">
+            <svg
+              class="cta-banner__badge-check"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+            <span>{{ section.settings.badge_1 }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.badge_2 != blank -%}
+          <div class="cta-banner__badge">
+            <svg
+              class="cta-banner__badge-check"
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+            <span>{{ section.settings.badge_2 }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Heading -->
+      {%- if section.settings.heading != blank -%}
+        <h2 class="cta-banner__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      <!-- Subtext -->
+      {%- if section.settings.subtext != blank -%}
+        <p class="cta-banner__subtext">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+
+      <!-- CTA Button -->
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link }}" class="cta-banner__btn">
+          {{ section.settings.button_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ============================================================
+     CTA BANNER — Mobile-first | BEM | Breakpoints: 768px, 1024px
+     ============================================================ */
+
+  .cta-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    margin: 0 16px;
+    margin: 20px;
+  }
+
+  .cta-banner__bg {
+    position: absolute;
+    inset: 0;
+    background-color: #1a1a1a;
+    background-size: cover;
+    background-position: left;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+
+  .cta-banner__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 36px 20px;
+    gap: 40px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  /* ── Visual ──────────────────────────────────────────── */
+  .cta-banner__visual {
+    width: 100%;
+    max-width: 420px;
+    flex-shrink: 0;
+  }
+
+  .cta-banner__card-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── Content ─────────────────────────────────────────── */
+  .cta-banner__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  /* ── Badges ──────────────────────────────────────────── */
+  .cta-banner__badges {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .cta-banner__badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .cta-banner__badge-check {
+    color: rgba(255, 255, 255, 0.75);
+    flex-shrink: 0;
+  }
+
+  /* ── Heading ─────────────────────────────────────────── */
+  .cta-banner__heading {
+    margin-top: 36px;
+    font-size: 24px;
+    font-weight: 400;
+    color: #c5e1ff;
+    line-height: normal;
+  }
+
+  /* ── Subtext ─────────────────────────────────────────── */
+  .cta-banner__subtext {
+    font-size: 20px;
+    font-weight: 400;
+    color: #dddddd;
+    line-height: normal;
+  }
+
+  /* ── CTA Button ──────────────────────────────────────── */
+  .cta-banner__btn {
+    display: flex;
+    margin-top: 25px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    background-color: #154577;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 400;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+
+  /* ============================================================
+     TABLET — 768px: side-by-side
+     ============================================================ */
+  @media screen and (min-width: 768px) {
+    .cta-banner__inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: 64px;
+      gap: 48px;
+    }
+
+    .cta-banner__visual {
+      flex: 0 0 44%;
+      max-width: 44%;
+    }
+
+    .cta-banner__content {
+      align-items: flex-start;
+      text-align: left;
+      flex: 1;
+    }
+
+    .cta-banner__heading {
+      margin-top: 20px;
+      font-size: 30px;
+    }
+
+    .cta-banner__badges {
+      justify-content: flex-start;
+    }
+  }
+
+  /* ============================================================
+     DESKTOP — 1024px
+     ============================================================ */
+  @media screen and (min-width: 1024px) {
+    .cta-banner {
+      border-radius: 24px;
+    }
+
+    .cta-banner__inner {
+      padding-block: 64px;
+      gap: 64px;
+    }
+
+    .cta-banner__heading {
+      margin-top: 25px;
+      font-size: 34px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "CTA Banner",
+  "tag": "section",
+  "class": "cta-banner-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Background Image",
+      "info": "Your dark/noisy background texture."
+    },
+    {
+      "type": "header",
+      "content": "Card Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "card_image",
+      "label": "Card Image",
+      "info": "Your pre-composed stacked cards image."
+    },
+    {
+      "type": "header",
+      "content": "Badges"
+    },
+    {
+      "type": "text",
+      "id": "badge_1",
+      "label": "Badge 1",
+      "default": "Locate with Apple Find My"
+    },
+    {
+      "type": "text",
+      "id": "badge_2",
+      "label": "Badge 2",
+      "default": "Ultra - Slim Design"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "One More Step"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Stay one step ahead, track more, lose less. Designed For everything you can't afford to lose."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Banner"
+    }
+  ]
+}
+{% endschema %}
